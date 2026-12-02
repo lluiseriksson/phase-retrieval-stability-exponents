@@ -1,5 +1,5 @@
 # Lean 4.36.0 Axiom Audit — PhaseRetrievalStabilityCore.lean
-# GitHub Actions CI Run: 46783627422 (Commit: 45750bb, Status: GREEN)
+# GitHub Actions CI Run: 46790057838 (Commit: 99ae845, Status: GREEN)
 # Flags: lean -DwarningAsError=true PhaseRetrievalStabilityCore.lean
 # Forbidden axioms (sorryAx, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler): 0
 
