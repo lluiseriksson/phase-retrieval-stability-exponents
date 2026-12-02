@@ -44,7 +44,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\im}{\operatorname{im}}
 
-\title{\bfseries Exact Entropic Stability Exponents, Catalan--Clausen Circular Rearrangement, Paley--Seidel Equiangular Frame Dichotomy, and Grassmannian Pl\"ucker--Ptolemy Obstructions for Real Phase Retrieval}
+\title{\bfseries Exact Entropic Stability Exponents, Catalan--Clausen Circular Rearrangement, Paley--Seidel Equiangular Frame Separation, and Grassmannian Pl\"ucker--Ptolemy Obstructions for Real Phase Retrieval}
 
 \author{Lluis Eriksson\\
 \small Independent Researcher, \"Ostersund, Sweden\\
@@ -56,12 +56,12 @@
 \maketitle
 
 \begin{abstract}
-Real phase retrieval from $N = 2M - 1$ measurements $a_1,\dots,a_N \in \R^M$ is injective if and only if $A \in \R^{N \times M}$ has full spark, while its quantitative bi-Lipschitz stability is controlled by the minimal $M$-subset singular value $\omega_M(A) := \min_{|S|=M} \sigma_M(A_S)$ (written $\omega(A)$ at $N = 2M - 1$). The Balan--Wang stability conjecture (2015; \emph{Randomstrasse101} Conjecture~20) asks whether $\omega(A)/\max_k \|a_k\|_2$ decays exponentially in~$M$ for \emph{every} real frame, while Bandeira's Open Problem~21 asks for the exact decay rate of i.i.d.\ Gaussian frames. We resolve Open Problem~21 completely and prove four structural theorems across random, harmonic, equiangular, and Grassmannian frames:
+Real phase retrieval from $N = 2M - 1$ measurements $a_1,\dots,a_N \in \R^M$ is injective if and only if $A \in \R^{N \times M}$ has full spark, while its quantitative bi-Lipschitz stability is controlled by the minimal $M$-subset singular value $\omega_M(A) := \min_{|S|=M} \sigma_M(A_S)$ (written $\omega(A)$ at $N = 2M - 1$). The Balan--Wang stability conjecture (2015; \emph{Randomstrasse101} Conjecture~20) asks whether $\omega(A)/\max_k \|a_k\|_2$ decays exponentially in~$M$ for \emph{every} real frame, while Bandeira's Open Problem~21 asks for the scaling and exponential base of $\omega(A)$ for i.i.d.\ Gaussian frames. We determine the exact Gaussian stability exponent (pinning $\omega_M(A)$ up to polynomial factors) and prove four structural results across random, harmonic, equiangular, and Grassmannian frames:
 \begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=3pt]
   \item \textbf{Gaussian Entropic Exponent (Open Problem~21).} For i.i.d.\ $\mathcal{N}(0,1)$ matrices $A \in \R^{N\times M}$ with $N = \lfloor \alpha M \rfloor$ ($\alpha > 1$), a self-contained \emph{Min-Index Independence Second-Moment Method} and four-line Vandermonde--Hockey-Stick bound prove that $M^{-2}\binom{N}{M}^{-1} \le \omega_M(A) \le M\binom{N}{M}^{-1}$ with probability $1 - O_\alpha(M^{-1/2})$, whence $\omega_M(A)^{1/M} \xrightarrow{\Prob} (\alpha-1)^{\alpha-1}/\alpha^\alpha = 2^{-\alpha H_2(1/\alpha)}$, yielding the exact base $\beta_{\mathrm{Gaussian}}(2) = 1/4$ at $N = 2M - 1$ (and $27/256$ at $\alpha = 4$).
   \item \textbf{Catalan--Clausen Harmonic Theorem.} For unit-row real harmonic tight frames $A_{\mathrm{harm}}^{(M,N)}$ ($M \ge 2$ odd or even), an exact circular-rearrangement sandwich proves that $\omega_M\bigl(A_{\mathrm{harm}}^{(M,\lfloor\alpha M\rfloor)}\bigr)^{1/M}$ converges to $\exp\bigl(-\frac{\alpha}{\pi}[\Cl_2(\pi/\alpha) + \Cl_2(\pi - \pi/\alpha)]\bigr)$, specializing at $N = 2M-1$ to $e^{-4G/\pi} = 0.311534991\dots$ ($G$ Catalan's constant), strictly beating Gaussian for every $\alpha > 1$ with ratio rising from $1$ through $4e^{-4G/\pi} \approx 1.2461$ to $\pi/2$.
-  \item \textbf{Paley--Seidel Equiangular Dichotomy.} For odd prime powers $q \equiv 1 \pmod 4$ and $M = (q+1)/2$, the unit-row Paley--Seidel frame ($G_q = I_q + q^{-1/2} C_q$) satisfies $\omega(A_{\mathrm{Paley}}^{(q)})^2 = 1 + q^{-1/2}\min_{|S|=M}\lambda_{\min}(C_q[S])$. For \emph{prime} $q$, Chebotarev's theorem ensures $\omega > 0$, and zero-float Sylvester--Bareiss certification yields $\omega(A_{\mathrm{Paley}}^{(5)}) = \tan(\pi/10)$, $\omega(A_{\mathrm{Paley}}^{(13)}) \in (0.05406,0.05408)$ ($8.0\times$ Harmonic), and $\omega(A_{\mathrm{Paley}}^{(17)}) \in (0.01350,0.01352)$ ($17.6\times$ Harmonic). For \emph{every} square prime power $q = s^2 = p^{2r}$, $\omega(A_{\mathrm{Paley}}^{(q)}) = 0$ identically via an explicit $(-\sqrt{q})$-eigenvector $v = \mathbf{1}_{L_\alpha^*} - \mathbf{1}_{L_\beta^*}$ supported on $2s-2 \le M$ vertices.
-  \item \textbf{Deterministic \& Grassmannian Obstructions.} We prove the sharp $M=2$ optimum $1/\sqrt{2}$, the 2D-projection bound $\omega(A) \le \sqrt{2}\sin\bigl(\frac{\pi}{2(M+1)}\bigr)\max_k\|a_k\|_2$, the exact $\Gr_\R(3,5)$ Pl\"ucker--Ptolemy Golden-Ratio Theorem $\max_W \frac{\min|p_S|}{\max|p_S|} = \phi^{-1} = \frac{\sqrt{5}-1}{2}$, and a max-volume completely-bounded-minor reduction for Conjecture~20.
+  \item \textbf{Paley--Seidel Prime vs.\ Square-Prime-Power Separation.} For odd prime powers $q \equiv 1 \pmod 4$ and $M = (q+1)/2$, the unit-row Paley--Seidel frame ($G_q = I_q + q^{-1/2} C_q$) satisfies $\omega(A_{\mathrm{Paley}}^{(q)})^2 = 1 + q^{-1/2}\min_{|S|=M}\lambda_{\min}(C_q[S])$. Combining the Chebotarev full-spark property for prime~$q$ with zero-float Sylvester--Bareiss certification over all $\AGL_1^+(\F_q)$ orbits yields $\omega(A_{\mathrm{Paley}}^{(5)}) = \tan(\pi/10)$, $\omega(A_{\mathrm{Paley}}^{(13)}) \in (0.05406,0.05408)$ ($\approx 8.00\times$ Harmonic), and $\omega(A_{\mathrm{Paley}}^{(17)}) \in (0.01350,0.01352)$ ($>17.6\times$ Harmonic). In contrast, for \emph{every} square prime power $q = s^2 = p^{2r}$, classical $\F_s$-line cocliques yield explicit $(-\sqrt{q})$-eigenvectors supported on $2s-2 \le M$ vertices, forcing $\omega(A_{\mathrm{Paley}}^{(q)}) = 0$ identically (while odd powers $q = p^{2r+1}$, $r\ge 1$, remain open).
+  \item \textbf{Baseline Bounds \& $\Gr_\R(3,5)$ Pl\"ucker--Ptolemy Obstruction.} We record the sharp $M=2$ optimum $1/\sqrt{2}$, an $O(1/M)$ 2D-projection bound, a max-volume minor reformulation, and the exact $\Gr_\R(3,5)$ Pl\"ucker--Ptolemy Golden-Ratio Theorem $\max_W \frac{\min|p_S|}{\max|p_S|} = \phi^{-1} = \frac{\sqrt{5}-1}{2}$.
 \end{enumerate}
 Twenty-one standalone auxiliary lemmas are verified in Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, zero \texttt{Classical.choice}), paired with an AST-audited zero-float Python verification suite.
 \end{abstract}
@@ -81,21 +81,21 @@ Quantitative stability of real phase retrieval is far subtler than mere injectiv
 \end{equation}
 where $\sigma_M(B)$ denotes the smallest ($M$-th) singular value of $B \in \R^{M \times M}$, and abbreviate $\omega(A) := \omega_M(A)$ at the critical measurement count $N = 2M - 1$. Balan and Wang~\cite{BalanWang2015} proved that the lower bi-Lipschitz constant of the phaseless map $x \mapsto |Ax|$ (with respect to the quotient metric $d(x,y) = \min(\|x-y\|_2,\|x+y\|_2)$) is controlled from above and below by the complement-property singular value $\min_{S \subset [N]} \max(\sigma_M(A_S), \sigma_M(A_{S^c}))$. At $N = 2M - 1$, every subset $S$ of size $M$ has complement of size $M - 1 < M$, so $\sigma_M(A_{S^c}) = 0$ identically and the exact stability constant reduces to $\omega(A)$.
 
-Despite full spark being generic at $N = 2M - 1$, Cahill, Casazza, and Daubechies~\cite{CahillCasazzaDaubechies2016} showed that infinite-dimensional phase retrieval is never uniformly stable, and Balan and Wang~\cite{BalanWang2015} conjectured that even at the critical finite-dimensional threshold $N = 2M - 1$, stability must suffer exponential degradation in~$M$. This conjecture and its probabilistic counterpart were highlighted in the \emph{Randomstrasse~101} problem collection~\cite{BandeiraRandomstrasse2025}:
+Despite full spark being generic at $N = 2M - 1$, Cahill, Casazza, and Daubechies~\cite{CahillCasazzaDaubechies2016} showed that infinite-dimensional phase retrieval is never uniformly stable, and Balan and Wang~\cite{BalanWang2015} conjectured that even at the critical finite-dimensional threshold $N = 2M - 1$, stability must suffer exponential degradation in~$M$. This conjecture and its probabilistic counterpart were recorded in the \emph{Randomstrasse101: Open Problems of 2025} collection (\texttt{arXiv:2603.29571}~\cite{BandeiraRandomstrasse2025}, Entry~10):
 \begin{itemize}[leftmargin=1.8em]
-  \item \textbf{Conjecture~20 (Balan--Wang~\cite{BalanWang2015,BandeiraRandomstrasse2025}).} Does there exist a universal constant $c \in (0,1)$ such that for every $M \ge 2$ and every $A \in \R^{(2M-1)\times M}$ with unit-norm rows ($\|a_k\|_2 \le 1$), $\omega(A) \le c^M$ (or more generally $\omega(A)/\max_k\|a_k\|_2 = O(c^M)$)?
-  \item \textbf{Open Problem~21 (Bandeira~\cite{BandeiraRandomstrasse2025}).} For $A \in \R^{(2M-1)\times M}$ with i.i.d.\ $\mathcal{N}(0,1)$ entries, determine the exact asymptotic exponential decay rate of $\omega(A)$ (and $\omega(A)/\max_k\|a_k\|_2$) as $M \to \infty$.
+  \item \textbf{Conjecture~20 (Balan--Wang~\cite{BalanWang2015,BandeiraRandomstrasse2025}).} There exist universal constants $C > 0$ and $0 < \beta < 1$ such that, for every $M > 1$ and every full-spark $A \in \R^{(2M-1)\times M}$, $\omega(A) \le C \max_{k \in [N]}\|a_k\|_2\,\beta^M$.
+  \item \textbf{Open Problem~21 (Bandeira~\cite{BandeiraRandomstrasse2025}, verbatim).} \emph{``What is the value of $\omega(A)$ for $A$ with i.i.d.\ standard Gaussian entries? Does it satisfy the bound in the conjecture? If so, what is $\beta$?''}
 \end{itemize}
 
 \subsection{Cross-Domain Origin and Summary of Main Results}
 A central obstacle in analyzing $\omega_M(A)$ is that it couples \emph{combinatorial subset selection} over $\binom{N}{M}$ choices with \emph{spectral conditioning} of $M \times M$ submatrices. Our results emerge by combining four distinct structures: (i)~a combinatorial \emph{min-index conditioning} trick for second moments of Gaussian normals, (ii)~circular rearrangement of trigonometric Lagrange polynomials via Clausen's integral $\Cl_2$, (iii)~finite-field character sums and Seidel spectra of Paley conference matrices, and (iv)~three-term Grassmann--Pl\"ucker (Ptolemy) cluster relations on $\Gr_\R(3,5)$.
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
-  \item \textbf{Theorem~\ref{thm:gaussian} (Complete Resolution of Open Problem~21).} For $A \in \R^{N\times M}$ with i.i.d.\ $\mathcal{N}(0,1)$ entries and aspect ratio $N = \lfloor \alpha M \rfloor$ ($\alpha > 1$), $\omega_M(A)$ concentrates within polynomial factors of $\binom{N}{M}^{-1}$:
+  \item \textbf{Theorem~\ref{thm:gaussian} (Exact Exponential Rate for Open Problem~21).} For $A \in \R^{N\times M}$ with i.i.d.\ $\mathcal{N}(0,1)$ entries and aspect ratio $N = \lfloor \alpha M \rfloor$ ($\alpha > 1$), $\omega_M(A)$ concentrates within polynomial factors of $\binom{N}{M}^{-1}$:
   \[
     \Prob\!\left(\frac{1}{M^2\binom{N}{M}} \;\le\; \omega_M(A) \;\le\; \frac{M}{\binom{N}{M}}\right) \;\ge\; 1 - O_\alpha(M^{-1/2}),
   \]
-  and therefore $\omega_M(A)^{1/M} \xrightarrow{\Prob} \beta_{\mathrm{Gaussian}}(\alpha) := \frac{(\alpha - 1)^{\alpha - 1}}{\alpha^\alpha} = 2^{-\alpha H_2(1/\alpha)}$, where $H_2(p) = -p\log_2 p - (1-p)\log_2(1-p)$ is binary entropy. At $N = 2M - 1$ ($\alpha = 2$), $\beta_{\mathrm{Gaussian}}(2) = 1/4$ exactly, and $\bigl(\omega(A)/\max_k\|a_k\|_2\bigr)^{1/M} \xrightarrow{\Prob} 1/4$. The matching upper bound introduces the \emph{Min-Index Independence Second-Moment Method} (Lemma~\ref{lem:min-index}), where events with $\min(S) \neq \min(S')$ are \emph{strictly independent} while colliding-minimum pairs collapse to an exact four-line Vandermonde--Hockey-Stick identity via Wallis's integral recurrence.
+  and therefore $\omega_M(A)^{1/M} \xrightarrow{\Prob} \beta_{\mathrm{Gaussian}}(\alpha) := \frac{(\alpha - 1)^{\alpha - 1}}{\alpha^\alpha} = 2^{-\alpha H_2(1/\alpha)}$, where $H_2(p) = -p\log_2 p - (1-p)\log_2(1-p)$ is binary entropy. At $N = 2M - 1$ ($\alpha = 2$), $\beta_{\mathrm{Gaussian}}(2) = 1/4$ exactly, and $\bigl(\omega(A)/\max_k\|a_k\|_2\bigr)^{1/M} \xrightarrow{\Prob} 1/4$: thus Gaussian matrices satisfy the Balan--Wang bound with high probability for every $\beta > 1/4$ (and at $\beta = 1/4$ up to a polynomial $O(M)$ prefactor), resolving the exponential base and Conjecture~20 question of Open Problem~21 while leaving the sharp $O(1)$ distributional scaling constant open. The matching upper bound introduces the \emph{Min-Index Independence Second-Moment Method} (Lemma~\ref{lem:min-index}), where events with $\min(S) \neq \min(S')$ are \emph{strictly independent} while colliding-minimum pairs collapse to an exact four-line Vandermonde--Hockey-Stick identity via Wallis's integral recurrence.
 
   \item \textbf{Theorem~\ref{thm:harmonic} (Catalan--Clausen Circular Rearrangement for Real Harmonic Frames).} For the unit-row real harmonic tight frame $A_{\mathrm{harm}}^{(M,N)} \in \R^{N\times M}$ (both odd and even $M \ge 2$, any $N \ge M + 1$), we prove an exact non-asymptotic two-sided sandwich (Proposition~\ref{prop:harm-sandwich}) and the exact asymptotic base
   \[
@@ -105,20 +105,20 @@ A central obstacle in analyzing $\omega_M(A)$ is that it couples \emph{combinato
   \]
   specializing at $N = 2M - 1$ to $e^{-4G/\pi} = 0.311534991\dots$ ($G = \Cl_2(\pi/2)$ Catalan's constant). Moreover, $\beta_{\mathrm{harm}}(\alpha) > \beta_{\mathrm{Gaussian}}(\alpha)$ for \emph{every} $\alpha > 1$, with $\lim_{\alpha\to\infty} \beta_{\mathrm{harm}}(\alpha)/\beta_{\mathrm{Gaussian}}(\alpha) = \pi/2$ (Corollary~\ref{cor:harm-beats-gauss}).
 
-  \item \textbf{Theorem~\ref{thm:paley} (Paley--Seidel Equiangular Frame Prime vs.\ Square-Prime-Power Dichotomy).} For every odd prime power $q \equiv 1 \pmod 4$ and $M = (q+1)/2$, let $A_{\mathrm{Paley}}^{(q)} \in \R^{q\times M}$ be the unit-row Paley--Seidel equiangular frame obtained by deleting the bordering vector from the $(q+1)$-vector Paley conference ETF~\cite{StrohmerHeath2003,Renes2007}; its Gram matrix is $G_q = I_q + q^{-1/2} C_q$ (rank~$M$, spectrum $\{0^{(M-1)}, 1^{(1)}, 2^{(M-1)}\}$, exact equiangular coherence $1/\sqrt{q}$). We prove the exact spectral bridge $\omega(A_{\mathrm{Paley}}^{(q)})^2 = 1 + q^{-1/2}\min_{|S|=M}\lambda_{\min}(C_q[S])$ and a sharp arithmetic dichotomy: for \emph{prime} $q \equiv 1 \pmod 4$, Chebotarev's theorem guarantees $\omega > 0$ and exhaustive zero-float certification over all $\AGL_1(\F_q)$ orbits yields $\omega(A_{\mathrm{Paley}}^{(5)}) = \sqrt{1 - 2/\sqrt{5}} = \tan(\pi/10)$, $\omega(A_{\mathrm{Paley}}^{(13)}) \in (0.05406, 0.05408)$ ($8.0\times$ Harmonic), and $\omega(A_{\mathrm{Paley}}^{(17)}) \in (0.01350, 0.01352)$ ($17.6\times$ Harmonic); whereas for \emph{every} square prime power $q = s^2 = p^{2r}$ ($p$ odd, $r \ge 1$), $\omega(A_{\mathrm{Paley}}^{(q)}) = 0$ identically via an explicit $(-\sqrt{q})$-eigenvector $v = \mathbf{1}_{L_\alpha^*} - \mathbf{1}_{L_\beta^*}$ supported on $2s - 2 \le M$ coordinates.
+  \item \textbf{Theorem~\ref{thm:paley} (Paley--Seidel Equiangular Frame Prime vs.\ Square-Prime-Power Separation).} For every odd prime power $q \equiv 1 \pmod 4$ and $M = (q+1)/2$, let $A_{\mathrm{Paley}}^{(q)} \in \R^{q\times M}$ be the unit-row Paley--Seidel equiangular frame obtained by deleting the bordering vector from the $(q+1)$-vector Paley conference ETF~\cite{StrohmerHeath2003,Renes2007}; its Gram matrix is $G_q = I_q + q^{-1/2} C_q$ (rank~$M$, spectrum $\{0^{(M-1)}, 1^{(1)}, 2^{(M-1)}\}$, exact equiangular coherence $1/\sqrt{q}$). We prove the exact spectral bridge $\omega(A_{\mathrm{Paley}}^{(q)})^2 = 1 + q^{-1/2}\min_{|S|=M}\lambda_{\min}(C_q[S])$ and establish a sharp arithmetic separation between prime and square-prime-power orders: for \emph{prime} $q \equiv 1 \pmod 4$, Chebotarev's theorem yields full spark $\omega > 0$ (as established for prime-order DFT/Paley frames by Alexeev, Cahill, and Mixon~\cite{AlexeevCahillMixon2012}), and exhaustive zero-float certification over all $\AGL_1^+(\F_q)$ orbits yields $\omega(A_{\mathrm{Paley}}^{(5)}) = \sqrt{1 - 2/\sqrt{5}} = \tan(\pi/10)$, $\omega(A_{\mathrm{Paley}}^{(13)}) \in (0.05406, 0.05408)$ ($\approx 8.00\times$ Harmonic), and $\omega(A_{\mathrm{Paley}}^{(17)}) \in (0.01350, 0.01352)$ ($>17.6\times$ Harmonic); whereas for \emph{every} square prime power $q = s^2 = p^{2r}$ ($p$ odd, $r \ge 1$), classical $\F_s$-line cocliques of the Paley graph~\cite{Blokhuis1984,BrouwerHaemers2012} produce explicit $(-\sqrt{q})$-eigenvectors $v = \mathbf{1}_{L_\alpha^*} - \mathbf{1}_{L_\beta^*}$ supported on $2s - 2 \le M$ coordinates, forcing $\omega(A_{\mathrm{Paley}}^{(q)}) = 0$ identically. Non-square odd prime powers $q = p^{2r+1}$ ($r \ge 1$, e.g.\ $q = 125$) remain open.
 
-  \item \textbf{Theorem~\ref{thm:deterministic} (Deterministic Bounds, Grassmannian Pl\"ucker--Ptolemy Golden-Ratio Theorem, and Max-Volume Reduction).} For all $M \ge 2$ and unit-row frames $A \in \R^{(2M-1)\times M}$, we prove $\max_A \omega(A) = 1/\sqrt{2}$ at $M=2$ (Mercedes--Benz frame), the universal 2D-projection bound $\omega(A) \le \sqrt{2}\sin\bigl(\frac{\pi}{2(M+1)}\bigr)$, the exact Grassmannian Pl\"ucker--Ptolemy theorem $\max_{W \in \Gr_\R(3,5)} \frac{\min|p_S(W)|}{\max|p_S(W)|} = \phi^{-1} = \frac{\sqrt{5}-1}{2}$, and a max-volume completely-bounded-minor reduction bounding $\omega(A)$ by $\sqrt{M}\min_{|P|=|Q|\ge 1}\sigma_{\min}(C_{P,Q})$.
+  \item \textbf{Theorem~\ref{thm:deterministic} (Baseline Deterministic Bounds, Grassmannian Pl\"ucker--Ptolemy Golden-Ratio Theorem, and Max-Volume Reformulation).} For unit-row frames $A \in \R^{(2M-1)\times M}$, we record the sharp $M=2$ optimum $1/\sqrt{2}$ (Mercedes--Benz frame), an elementary $O(1/M)$ 2D-projection upper bound $\omega(A) \le \sqrt{2}\sin\bigl(\frac{\pi}{2(M+1)}\bigr)$, a Cauchy--Binet max-volume completely-bounded-minor reformulation, and the exact Grassmannian Pl\"ucker--Ptolemy Golden-Ratio Theorem $\max_{W \in \Gr_\R(3,5)} \frac{\min|p_S(W)|}{\max|p_S(W)|} = \phi^{-1} = \frac{\sqrt{5}-1}{2}$.
 \end{enumerate}
 
 \subsection{Verification Scope and Reproducibility}
 We explicitly distinguish \emph{machine-checked / zero-float certified artifacts} from \emph{exploratory floating-point illustrations}:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{Standalone Lean~4.36.0 Formalization:} The standalone Lean file \nolinkurl{lean/PhaseRetrievalStabilityCore.lean} machine-checks 21 auxiliary theorems with zero Mathlib dependencies, compiled with the strict flag \texttt{-DwarningAsError=true} and verified to depend on zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}. These cover the min-index non-membership lemma, central binomial bounds, Wallis algebraic recurrence, the zero-division Pl\"ucker--Ptolemy Golden-Ratio Theorem over arbitrary linearly ordered commutative domains, the square-prime-power support and eigenvector cancellation identities, and exact integer checks for the Paley(5), Paley(13), and Paley(17) stability intervals. Analytic and measure-theoretic steps of Theorems~\ref{thm:gaussian}--\ref{thm:deterministic} are proved directly in Sections~\ref{sec:gaussian}--\ref{sec:deterministic}.
-  \item \textbf{AST-Pure Zero-Float Python Certifier:} The verification script \nolinkurl{scripts/verify_phase_retrieval_stability.py} (audited via Python's \texttt{ast} module to contain zero \texttt{float} literals, zero \texttt{float()} calls, and zero floating-point library imports) exhaustively certifies all $\binom{5}{3}=10$, $\binom{13}{7}=1{,}716$ (28 $\AGL_1(\F_{13})$ orbits), and $\binom{17}{9}=24{,}310$ (190 $\AGL_1(\F_{17})$ orbits) submatrices via fraction-free Bareiss determinants and Sylvester inertia, certifies the affine-line character sums and $(-\sqrt{q})$-eigenvectors for $q = 9, 25, 49$, and verifies rational intervals for $G$, $e^{-4G/\pi}$, and $\phi^{-1}$ (master SHA-256: \nolinkurl{72060233834d4bae1781c5d812fa09c69871b965f983cd170764bed313cb37e1}).
-  \item \textbf{Exploratory Numerical Illustrations:} Finite-$M$ harmonic SVD values and empirical unit-row Gaussian medians displayed in Table~\ref{tab:comparison} and Figure~\ref{fig:curves}(b) are floating-point illustrations for context and are not used in any proof.
+  \item \textbf{AST-Pure Zero-Float Python Certifier:} The verification script \nolinkurl{scripts/verify_phase_retrieval_stability.py} (archived under \texttt{python/} in the AIRR deposit and audited via Python's \texttt{ast} module to contain zero \texttt{float} literals, zero \texttt{float()} calls, and zero floating-point library imports) exhaustively certifies all $\binom{5}{3}=10$, $\binom{13}{7}=1{,}716$ (28 $\AGL_1^+(\F_{13})$ orbits), and $\binom{17}{9}=24{,}310$ (190 $\AGL_1^+(\F_{17})$ orbits) submatrices via fraction-free Bareiss determinants and Sylvester inertia, certifies the affine-line character sums and $(-\sqrt{q})$-eigenvectors for $q = 9, 25, 49$, and verifies rational intervals for $G$, $e^{-4G/\pi}$, and $\phi^{-1}$ (master SHA-256: \nolinkurl{72060233834d4bae1781c5d812fa09c69871b965f983cd170764bed313cb37e1}).
+  \item \textbf{Exploratory Numerical Illustrations:} Finite-$M$ harmonic SVD values and empirical unit-row Gaussian medians displayed in Table~\ref{tab:comparison} and Figure~\ref{fig:curves}(b) are floating-point illustrations for context and are not used in any proof. Likewise, the Paley-to-Harmonic ratios ($\approx 8.00\times$ at $M = 7$, $>17.6\times$ at $M = 9$) compare our zero-float certified Paley intervals against the floating-point harmonic SVD benchmarks $0.006759$ and $0.0007665$ (the corresponding Lean~4 lemmas check exact rational arithmetic against those fixed benchmark fractions).
 \end{itemize}
 
-\section{Resolution of Open Problem 21: Exact Entropic Stability Exponent for Gaussian Frames}
+\section{Open Problem 21: Exact Entropic Stability Exponent for Gaussian Frames}
 \label{sec:gaussian}
 
 We begin with a deterministic sandwich relating $\sigma_M(B)$ of any invertible $M\times M$ matrix $B$ to the distance from each row to the hyperplane spanned by the remaining $M - 1$ rows.
@@ -140,7 +140,7 @@ For the upper bound, since $\|x_{-j}\|_2 = 1$ and $b_k \cdot x_{-j} = 0$ for all
 We now introduce the combinatorial key that unlocks the exact upper bound without any spectral decoupling heuristics.
 
 \begin{lemma}[Min-Index Independence Lemma]\label{lem:min-index}
-Let $a_1,\dots,a_N \in \R^M$ be independent $\mathcal{N}(0, I_M)$ random vectors with $N \ge M \ge 2$. For each $M$-element subset $S \subset \{1,\dots,N\}$, write $j_S := \min(S)$ and $T_S := S \setminus \{j_S\}$, let $x_{T_S} \in \R^M$ be a measurable unit vector orthogonal to $\{a_k : k \in T_S\}$ depending only on $\{a_k : k \in T_S\}$ (unique up to sign almost surely), and define the event
+Let $a_1,\dots,a_N \in \R^M$ be independent $\mathcal{N}(0, I_M)$ random vectors with $N \ge M \ge 2$. For each $M$-element subset $S \subset \{1,\dots,N\}$, write $j_S := \min(S)$ and $T_S := S \setminus \{j_S\}$, and on the full-measure event $\{\operatorname{rank}(A_{T_S}) = M - 1\}$ let $x_{T_S} \in \R^M$ be the unique unit vector orthogonal to $\{a_k : k \in T_S\}$ whose first nonzero coordinate is positive (a deterministic Borel-measurable function of $\{a_k : k \in T_S\}$). Define the event
 \[
   E_S(t) \;:=\; \bigl\{ |a_{j_S} \cdot x_{T_S}| \le t \bigr\} \qquad (t > 0).
 \]
@@ -178,9 +178,9 @@ Under the hypotheses of Lemma~\ref{lem:min-index}, suppose $S, S'$ satisfy $\min
 \end{lemma}
 
 \begin{proof}
-Condition on the $(M - 1 - k)$ rows $\{a_i : i \in T_S \cap T_{S'}\}$, which almost surely span an $(M-1-k)$-dimensional subspace $V \subset \R^M$ with orthogonal complement $V^\perp$ of dimension $k + 1$. Because $T_S \setminus T_{S'}$ and $T_{S'} \setminus T_S$ are disjoint sets of size $k$, their orthogonal projections onto $V^\perp \cong \R^{k+1}$ form two independent families of $k$ i.i.d.\ $\mathcal{N}(0, I_{k+1})$ vectors. By rotational invariance of $\mathcal{N}(0, I_{k+1})$, the resulting unit normals $x_{T_S}, x_{T_{S'}} \in S^k \subset V^\perp$ are independent and uniformly distributed on the $k$-sphere $S^k$ (up to sign).
+Condition on the $(M - 1 - k)$ rows $\{a_i : i \in T_S \cap T_{S'}\}$, which almost surely span an $(M-1-k)$-dimensional subspace $V \subset \R^M$ with orthogonal complement $V^\perp$ of dimension $k + 1$. Because $T_S \setminus T_{S'}$ and $T_{S'} \setminus T_S$ are disjoint sets of size $k$, their orthogonal projections onto $V^\perp \cong \R^{k+1}$ form two independent families of $k$ i.i.d.\ $\mathcal{N}(0, I_{k+1})$ vectors. By rotational invariance of $\mathcal{N}(0, I_{k+1})$, multiplying $x_{T_S}$ and $x_{T_{S'}}$ by independent Rademacher signs $\varepsilon_1, \varepsilon_2 \in \{\pm 1\}$ leaves the events $E_S(t), E_{S'}(t)$ invariant while making $\tilde{x}_S := \varepsilon_1 x_{T_S}$ and $\tilde{x}_{S'} := \varepsilon_2 x_{T_{S'}}$ independent and uniformly distributed on the $k$-sphere $S^k \subset V^\perp$.
 
-Condition further on $(x_{T_S}, x_{T_{S'}})$ and let $\theta \in [0,\pi]$ be the angle between them, so $\rho := x_{T_S} \cdot x_{T_{S'}} = \cos\theta$ and $\sqrt{1-\rho^2} = \sin\theta$. Since $a_j \sim \mathcal{N}(0, I_M)$ is independent of $\{a_i : i \in T_S \cup T_{S'}\}$, the vector $(Z_1, Z_2) := (a_j \cdot x_{T_S}, a_j \cdot x_{T_{S'}})$ is centered bivariate Gaussian with unit variances and correlation $\rho$. Its joint density is bounded pointwise by $\frac{1}{2\pi\sqrt{1-\rho^2}} = \frac{1}{2\pi\sin\theta}$, while the marginal bound gives $\Prob(|Z_1|\le t, |Z_2|\le t \mid \theta) \le \Prob(|Z_1|\le t) \le \sqrt{2/\pi}\,t$. Integrating over $[-t, t]^2$ yields
+Condition further on $(\tilde{x}_S, \tilde{x}_{S'})$ and let $\theta \in [0,\pi]$ be the angle between them, so $\rho := \tilde{x}_S \cdot \tilde{x}_{S'} = \cos\theta$ and $\sqrt{1-\rho^2} = \sin\theta$. Since $a_j \sim \mathcal{N}(0, I_M)$ is independent of $\{a_i : i \in T_S \cup T_{S'}\}$ and $(\varepsilon_1,\varepsilon_2)$, the vector $(Z_1, Z_2) := (a_j \cdot \tilde{x}_S, a_j \cdot \tilde{x}_{S'})$ is centered bivariate Gaussian with unit variances and correlation $\rho$. Its joint density is bounded pointwise by $\frac{1}{2\pi\sqrt{1-\rho^2}} = \frac{1}{2\pi\sin\theta}$, while the marginal bound gives $\Prob(|Z_1|\le t, |Z_2|\le t \mid \theta) \le \Prob(|Z_1|\le t) \le \sqrt{2/\pi}\,t$. Integrating over $[-t, t]^2$ yields
 \begin{equation}\label{eq:bivar-pointwise}
   \Prob(|Z_1|\le t, |Z_2|\le t \mid \theta) \;\le\; \min\!\left(\sqrt{\frac{2}{\pi}}\,t,\; \frac{2t^2}{\pi\sin\theta}\right).
 \end{equation}
@@ -310,7 +310,7 @@ Crucially, for \emph{every} $(M-1)$-element subset $T \subset \{0,\dots,N-1\}$, 
 \begin{equation}\label{eq:lagrange-trig}
   P_T(\theta) \;:=\; \prod_{k \in T} \sin\!\left(\frac{\theta - \theta_k}{2}\right)
 \end{equation}
-expands into $\spanop\{\cos(r\theta), \sin(r\theta) : 0 \le r \le (M-1)/2\}$ when $M$ is odd (integer frequencies) and into $\spanop\{\cos((r-\tfrac{1}{2})\theta), \sin((r-\tfrac{1}{2})\theta) : 1 \le r \le M/2\}$ when $M$ is even (half-integer frequencies), because each factor $\sin((\theta - \theta_k)/2) = \frac{1}{2i}(e^{i(\theta-\theta_k)/2} - e^{-i(\theta-\theta_k)/2})$ shifts Fourier frequencies by $\pm 1/2$. Hence there exists a unique nonzero vector $v_T \in \R^M$ such that $a_r \cdot v_T = P_T(\theta_r)$ for all $r \in \{0,\dots,N-1\}$. Since $P_T(\theta_k) = 0$ for every $k \in T$ and $P_T(\theta_r) \neq 0$ for every $r \notin T$, the unit vector $u_T := v_T / \|v_T\|_2$ is the unique (up to sign) unit normal to $\{a_k : k \in T\}$, and $A_{\mathrm{harm}}^{(M,N)}$ automatically has full spark.
+expands into $\spanop\{\cos(r\theta), \sin(r\theta) : 0 \le r \le (M-1)/2\}$ when $M$ is odd (integer frequencies) and into $\spanop\{\cos((r-\tfrac{1}{2})\theta), \sin((r-\tfrac{1}{2})\theta) : 1 \le r \le M/2\}$ when $M$ is even (half-integer frequencies), because each factor $\sin((\theta - \theta_k)/2) = \frac{1}{2i}(e^{i(\theta-\theta_k)/2} - e^{-i(\theta-\theta_k)/2})$ shifts Fourier frequencies by $\pm 1/2$. Hence there exists a unique nonzero vector $v_T \in \R^M$ such that $a_r \cdot v_T = P_T(\theta_r)$ for all $r \in \{0,\dots,N-1\}$. Conversely, for any nonzero vector $w \in \R^M$, the function $f_w(\theta) := a(\theta) \cdot w$ (where $a(\theta)$ denotes the continuous harmonic curve of Definition~\ref{def:harmonic}) has the property that $e^{i(M-1)\theta/2} f_w(\theta)$ is a nonzero algebraic polynomial in $z = e^{i\theta}$ of degree at most $M - 1$, which can vanish at most $M - 1$ times on $[0, 2\pi)$. Consequently, no nonzero $w \in \R^M$ can vanish on an $M$-element subset $S \subset \{0,\dots,N-1\}$ (proving that $A_{\mathrm{harm}}^{(M,N)}$ has full spark), and for every $(M-1)$-subset $T$ the orthogonal complement $\{a_k : k \in T\}^\perp$ is one-dimensional, spanned by $u_T := v_T / \|v_T\|_2$ (unique up to sign).
 
 \begin{proposition}[Exact Non-Asymptotic Circular-Rearrangement Sandwich]\label{prop:harm-sandwich}
 For every $M \ge 2$ and every $N \ge M + 1$, define the contiguous subsets
@@ -373,16 +373,21 @@ where $G = \sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)^2} = \Cl_2(\pi/2) \approx 0.91
 \end{theorem}
 
 \begin{proof}
-Observe that $T^*$ and $T_{\mathrm{arc}}$ differ in their cyclic distance multisets from $r^*$ and $r_{\mathrm{arc}}$ by at most two boundary elements (corresponding to the missing antipodal point $j^*$ in $T^*$ versus the outer endpoint of $T_{\mathrm{arc}}$), each having $\sin(\pi d/N) \in [\sin(\frac{\pi}{2}(1-\frac{1}{\alpha}) - o(1)), 1]$ bounded away from zero for fixed $\alpha > 1$. Hence $|P_{T_{\mathrm{arc}}}(\theta_{r_{\mathrm{arc}}})| / |P_{T^*}(\theta_{r^*})| = \Theta_\alpha(1)$, and both polynomial prefactors in~\eqref{eq:harm-sandwich} have $M$-th root tending to~$1$.
+We first verify the exact single-factor identity relating the two denominators in~\eqref{eq:harm-sandwich}:
+\begin{equation}\label{eq:exact-den-ratio}
+  \frac{|P_{T_{\mathrm{arc}}}(\theta_{r_{\mathrm{arc}}})|}{|P_{T^*}(\theta_{r^*})|}
+  \;=\; \frac{\sin(\pi \lfloor N/2 \rfloor / N)}{\sin(\pi \lfloor (N - M + 1)/2 \rfloor / N)}.
+\end{equation}
+Indeed, the cyclic distances $\{d_N(r_{\mathrm{arc}}, k) : k \in T_{\mathrm{arc}}\}$ form the $M - 1$ largest elements of the full distance multiset $\{d_N(0, k) : 1 \le k \le N - 1\}$, whereas $\{d_N(r^*, k) : k \in S^*\}$ form the $M$ largest elements of the same multiset, whose smallest member is $d_{\mathrm{low}} := \lfloor (N - M + 1)/2 \rfloor$. Deleting the single antipodal vertex $j^* = \lfloor (M - 1)/2 \rfloor$ from $S^*$ removes one copy of the maximum distance $d_N(r^*, j^*) = \lfloor N/2 \rfloor$ and leaves $T^* = S^* \setminus \{j^*\}$. Thus the multiset $\{d_N(r^*, k) : k \in T^*\}$ equals $\{d_N(r_{\mathrm{arc}}, k) : k \in T_{\mathrm{arc}}\}$ with one copy of $\lfloor N/2 \rfloor$ replaced by one copy of $\lfloor (N - M + 1)/2 \rfloor$, proving~\eqref{eq:exact-den-ratio}. As $M \to \infty$ with $N = \lfloor \alpha M \rfloor$, the right-hand side of~\eqref{eq:exact-den-ratio} converges to $1/\sin\bigl(\frac{\pi}{2}(1 - 1/\alpha)\bigr) = \Theta_\alpha(1)$, and both polynomial prefactors in~\eqref{eq:harm-sandwich} have $M$-th root tending to~$1$.
 
-Taking $\frac{1}{M}\ln(\cdot)$ of the numerator product $|P_{T^*}(\theta_{j^*})|$ sums $\ln\sin(\pi d/N)$ twice over $d = 1,\dots,\lfloor M/2 \rfloor$ (up to $O(1)$ boundary terms). Since $\ln\sin(\pi x)$ is monotone increasing on $(0, 1/2]$ and integrable at~$0$, Riemann-sum comparison yields
+Taking $\frac{1}{M}\ln(\cdot)$ of the numerator product $|P_{T^*}(\theta_{j^*})|$ sums $\ln\sin(\pi d/N)$ twice over $d = 1,\dots,\lfloor (M-1)/2 \rfloor$ (plus one extra term at $d = M/2$ when $M$ is even). Because $x \mapsto \ln\sin(\pi x)$ is strictly increasing and integrable on $(0, 1/2]$, standard integral comparison for monotone functions bounds the Riemann-sum error by $O\bigl(\frac{1}{M}\ln N\bigr) \to 0$, yielding
 \[
   \lim_{M\to\infty} \frac{1}{M}\ln |P_{T^*}(\theta_{j^*})|
   \;=\; 2\alpha \int_0^{\frac{1}{2\alpha}} \ln\sin(\pi x)\,dx
   \;=\; \frac{\alpha}{\pi}\int_0^{\frac{\pi}{\alpha}} \ln\sin(u/2)\,du
   \;=\; -\frac{\alpha}{\pi}\Cl_2\!\Bigl(\frac{\pi}{\alpha}\Bigr) - \ln 2,
 \]
-using $\ln\sin(u/2) = \ln(2\sin(u/2)) - \ln 2$. Similarly, for the denominator $|P_{T_{\mathrm{arc}}}(\theta_{r_{\mathrm{arc}}})|$, the cyclic distances from $r_{\mathrm{arc}}$ cover $d$ from $\lfloor(N-M)/2\rfloor$ to $\lfloor N/2 \rfloor$ twice, giving
+using $\ln\sin(u/2) = \ln(2\sin(u/2)) - \ln 2$. Similarly, for the denominator $|P_{T_{\mathrm{arc}}}(\theta_{r_{\mathrm{arc}}})|$, the cyclic distances from $r_{\mathrm{arc}}$ cover $d$ from $\lfloor(N-M+2)/2\rfloor$ to $\lfloor N/2 \rfloor$ twice (up to at most two $O(1)$ endpoint terms bounded away from~$0$), giving
 \begin{align*}
   \lim_{M\to\infty} \frac{1}{M}\ln |P_{T_{\mathrm{arc}}}(\theta_{r_{\mathrm{arc}}})|
   &\;=\; 2\alpha \int_{\frac{1}{2}-\frac{1}{2\alpha}}^{\frac{1}{2}} \ln\sin(\pi x)\,dx \\
@@ -415,7 +420,7 @@ First, $g(0) = 0$ and $g(1) = \int_0^1 \ln\tan(\pi t/2)\,dt - \int_0^1 \ln\frac{
 \[
   g''(p) \;=\; \frac{h'(p)}{h(p)} \;=\; \frac{\pi}{\sin(\pi p)} - \frac{1}{p} - \frac{1}{1-p} \;=\; \frac{\pi p(1-p) - \sin(\pi p)}{p(1-p)\sin(\pi p)}.
 \]
-To verify that $\phi(p) := \sin(\pi p) - \pi p(1-p) > 0$ on $(0,1)$, note that $\phi$ is symmetric about $p = 1/2$ with $\phi(0) = \phi'(0) = \phi'(1/2) = 0$, while $\phi''(p) = 2\pi - \pi^2\sin(\pi p)$ changes sign exactly once on $(0, 1/2)$ (from positive on $(0, p_0)$ where $\sin(\pi p_0) = 2/\pi$ to negative on $(p_0, 1/2]$). Thus $\phi'(p)$ rises from~$0$ to a positive maximum at $p_0$ and decreases back to $\phi'(1/2) = 0$, so $\phi'(p) > 0$ on $(0, 1/2)$ and hence $\phi(p) > 0$ on all of $(0, 1)$. Consequently $g''(p) < 0$ on $(0, 1)$: $g$ is strictly concave on $[0, 1]$ with $g(0) = g(1) = 0$, forcing $g(p) > 0$ and $f(p) = g(p)/p > 0$ for every $p \in (0, 1)$.
+To verify that $\psi(p) := \sin(\pi p) - \pi p(1-p) > 0$ on $(0,1)$, note that $\psi$ is symmetric about $p = 1/2$ with $\psi(0) = \psi'(0) = \psi'(1/2) = 0$, while $\psi''(p) = 2\pi - \pi^2\sin(\pi p)$ changes sign exactly once on $(0, 1/2)$ (from positive on $(0, p_0)$ where $\sin(\pi p_0) = 2/\pi$ to negative on $(p_0, 1/2]$). Thus $\psi'(p)$ rises from~$0$ to a positive maximum at $p_0$ and decreases back to $\psi'(1/2) = 0$, so $\psi'(p) > 0$ on $(0, 1/2)$ and hence $\psi(p) > 0$ on all of $(0, 1)$. Consequently $g''(p) < 0$ on $(0, 1)$: $g$ is strictly concave on $[0, 1]$ with $g(0) = g(1) = 0$, forcing $g(p) > 0$ and $f(p) = g(p)/p > 0$ for every $p \in (0, 1)$.
 
 Finally, as $\alpha \to 1^+$ ($p \to 1^-$), $f(p) = g(p)/p \to g(1) = 0$ (ratio~$1$), while as $\alpha \to \infty$ ($p \to 0^+$), $f(p) = \frac{1}{p}\int_0^p \ln h(t)\,dt \to \ln h(0^+) = \ln(\pi/2)$ (ratio~$\pi/2$).
 \end{proof}
@@ -505,7 +510,7 @@ Finally, as $\alpha \to 1^+$ ($p \to 1^-$), $f(p) = g(p)/p \to g(1) = 0$ (ratio~
 \label{fig:curves}
 \end{figure}
 
-\section{Paley--Seidel Equiangular Frame Dichotomy: Prime Gain vs.\ Square-Prime-Power Collapse}
+\section{Paley--Seidel Equiangular Frame Separation: Prime Gain vs.\ Square-Prime-Power Collapse}
 \label{sec:paley}
 
 Can frames with minimal pairwise coherence---specifically \emph{equiangular frames} derived from symmetric conference matrices---dramatically outperform harmonic tight frames at the critical count $N = 2M - 1$?
@@ -519,7 +524,7 @@ Let $q \equiv 1 \pmod 4$ be an odd prime power, set $M := (q+1)/2$ (so $N = q = 
 
 Recall that the bordered symmetric conference matrix $\widetilde{C}_{q+1} := \begin{psmallmatrix} 0 & \mathbf{1}^\top \\ \mathbf{1} & C_q \end{psmallmatrix} \in \{0,\pm 1\}^{(q+1)\times(q+1)}$ satisfies $\widetilde{C}_{q+1}^2 = q I_{q+1}$, so $\widetilde{G}_{q+1} := I_{q+1} + q^{-1/2}\widetilde{C}_{q+1}$ is the Gram matrix of the canonical $(q+1)$-vector real Paley conference ETF in $\R^M$~\cite{StrohmerHeath2003,Renes2007}. Deleting the bordering row and column leaves $G_q = I_q + q^{-1/2} C_q$. Because $C_q \mathbf{1} = 0$ and $C_q^2 = q I_q - J_q$ (where $J_q = \mathbf{1}\mathbf{1}^\top$), the eigenvalues of $C_q$ are $+\sqrt{q}$ (multiplicity $M - 1$), $0$ (multiplicity~$1$, eigenvector $\mathbf{1}$), and $-\sqrt{q}$ (multiplicity $M - 1$). Hence $G_q \succeq 0$ has exact rank~$M$ with spectrum $\{2^{(M-1)}, 1^{(1)}, 0^{(M-1)}\}$, and factors as $G_q = A_{\mathrm{Paley}}^{(q)} (A_{\mathrm{Paley}}^{(q)})^\top$ for a unit-row equiangular frame $A_{\mathrm{Paley}}^{(q)} \in \R^{q\times M}$ ($\|a_x\|_2 = 1$, $|a_x \cdot a_y| = q^{-1/2}$ for all $x \neq y$, unique up to right orthogonal action).
 
-\begin{theorem}[Paley--Seidel Equiangular Frame Dichotomy]\label{thm:paley}
+\begin{theorem}[Paley--Seidel Equiangular Frame Separation]\label{thm:paley}
 Let $q \equiv 1 \pmod 4$ be an odd prime power and $M = (q+1)/2$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
   \item \textbf{Exact Seidel Spectral Bridge:} For every $q \equiv 1 \pmod 4$,
@@ -527,28 +532,28 @@ Let $q \equiv 1 \pmod 4$ be an odd prime power and $M = (q+1)/2$.
     \omega\!\bigl(A_{\mathrm{Paley}}^{(q)}\bigr)^2 \;=\; 1 + \frac{1}{\sqrt{q}} \min_{|S|=M} \lambda_{\min}\!\bigl(C_q[S]\bigr) \;=\; 1 - \frac{1}{\sqrt{q}} \max_{|S|=M} \lambda_{\max}\!\bigl(C_q[S]\bigr),
   \end{equation}
   where $C_q[S]$ is the $M\times M$ principal submatrix of $C_q$ indexed by $S \subset \F_q$.
-  \item \textbf{Prime Case ($q$ prime): Unconditional Full Spark and Exact Certifications:} If $q \equiv 1 \pmod 4$ is prime, then $\omega(A_{\mathrm{Paley}}^{(q)}) > 0$ unconditionally. Moreover, exact zero-float Sylvester--Bareiss certification over all $\binom{q}{M}$ subsets yields:
+  \item \textbf{Prime Case ($q$ prime): Full Spark and Exhaustive Exact Certifications:} If $q \equiv 1 \pmod 4$ is prime, then $\omega(A_{\mathrm{Paley}}^{(q)}) > 0$ unconditionally (via Chebotarev's theorem on prime-order DFT minors~\cite{StevenhagenLenstra1996,AlexeevCahillMixon2012}). Moreover, exact zero-float Sylvester--Bareiss certification over all $\binom{q}{M}$ subsets via the index-2 affine subgroup $\AGL_1^+(\F_q) := \{x \mapsto a x + b : a \in \QR_q,\, b \in \F_q\}$ yields:
   \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
     \item $q = 5$ ($M = 3$, all $10$ subsets): $\min_{|S|=3}\lambda_{\min}(C_5[S]) = -2$, hence
     \[
       \omega\!\bigl(A_{\mathrm{Paley}}^{(5)}\bigr) = \sqrt{1 - \frac{2}{\sqrt{5}}} = \tan\!\left(\frac{\pi}{10}\right) \in \left(\frac{324919}{10^6},\, \frac{324920}{10^6}\right).
     \]
-    \item $q = 13$ ($M = 7$, all $1{,}716$ subsets via $28$ $\AGL_1(\F_{13})$ orbits): attained on $S_{13}^* = \{0,1,5,8,10,11,12\}$ with factored characteristic polynomial $(x^3 - x^2 - 9x + 1)(x^4 + x^3 - 11x^2 - x + 18)$ and $\lambda_{\min} \in (-3.595011, -3.595010)$, certifying
+    \item $q = 13$ ($M = 7$, all $1{,}716$ subsets via $28$ $\AGL_1^+(\F_{13})$ orbits): attained on $S_{13}^* = \{0,1,5,8,10,11,12\}$ with factored characteristic polynomial $(x^3 - x^2 - 9x + 1)(x^4 + x^3 - 11x^2 - x + 18)$ and $\lambda_{\min} \in (-3.595011, -3.595010)$, certifying
     \[
       \omega\!\bigl(A_{\mathrm{Paley}}^{(13)}\bigr) \in \left(\frac{2703}{50000},\, \frac{169}{3125}\right) = (0.05406,\, 0.05408),
     \]
-    exceeding $\omega(A_{\mathrm{harm}}^{(7,13)}) \approx 0.006759$ by a factor of $8.0\times$.
-    \item $q = 17$ ($M = 9$, all $24{,}310$ subsets via $190$ $\AGL_1(\F_{17})$ orbits): attained on $S_{17}^* = \{0,1,2,4,5,7,11,12,14\}$ with $\lambda_{\min} \in (-4.122354, -4.122353)$, certifying
+    which is $\approx 8.00\times$ (specifically $7.9997\times$) the floating-point harmonic benchmark $\omega(A_{\mathrm{harm}}^{(7,13)}) \approx 0.0067589$.
+    \item $q = 17$ ($M = 9$, all $24{,}310$ subsets via $190$ $\AGL_1^+(\F_{17})$ orbits): attained on $S_{17}^* = \{0,1,2,4,5,7,11,12,14\}$ with $\lambda_{\min} \in (-4.122354, -4.122353)$, certifying
     \[
       \omega\!\bigl(A_{\mathrm{Paley}}^{(17)}\bigr) \in \left(\frac{27}{2000},\, \frac{169}{12500}\right) = (0.01350,\, 0.01352),
     \]
-    exceeding $\omega(A_{\mathrm{harm}}^{(9,17)}) \approx 0.0007665$ by a factor of $17.6\times$.
+    exceeding the floating-point harmonic benchmark $\omega(A_{\mathrm{harm}}^{(9,17)}) \approx 0.0007665$ by $>17.6\times$.
   \end{itemize}
   \item \textbf{Square Prime-Power Collapse ($q = s^2 = p^{2r}$, $p$ odd, $r \ge 1$):} For \emph{every} square odd prime power $q = s^2$ (necessarily $q \equiv 1 \pmod 4$),
   \[
     \omega\!\bigl(A_{\mathrm{Paley}}^{(s^2)}\bigr) \;=\; 0 \quad \text{identically.}
   \]
-  In fact, for any two distinct non-quadratic-residue $\F_s$-lines $L_\alpha = \alpha\F_s$ and $L_\beta = \beta\F_s$ in $\F_{s^2}$ ($\alpha, \beta \in \NQR_{s^2}$, $\alpha/\beta \notin \F_s$), the vector $v := \mathbf{1}_{L_\alpha^*} - \mathbf{1}_{L_\beta^*} \in \{-1,0,+1\}^{\F_{s^2}}$ (where $L_\alpha^* := L_\alpha \setminus \{0\}$) satisfies $C_{s^2} v = -s\, v$, $G_{s^2} v = 0$, $\mathbf{1}^\top v = 0$, and $|\supp(v)| = 2s - 2 \le (s^2 + 1)/2 = M$. Thus $A_{\mathrm{Paley}}^{(s^2)}$ (and even the full $(s^2+1)$-vector Paley conference ETF) has spark at most $2s - 2 \le M$ and fails the real complement property.
+  Specifically, for any two distinct non-quadratic-residue $\F_s$-lines $L_\alpha = \alpha\F_s$ and $L_\beta = \beta\F_s$ in $\F_{s^2}$ ($\alpha, \beta \in \NQR_{s^2}$, $\alpha/\beta \notin \F_s$), the classical Paley-graph coclique difference vector~\cite{Blokhuis1984,BrouwerHaemers2012} $v := \mathbf{1}_{L_\alpha^*} - \mathbf{1}_{L_\beta^*} \in \{-1,0,+1\}^{\F_{s^2}}$ (where $L_\alpha^* := L_\alpha \setminus \{0\}$) satisfies $C_{s^2} v = -s\, v$, $G_{s^2} v = 0$, $\mathbf{1}^\top v = 0$, and $|\supp(v)| = 2s - 2 \le (s^2 + 1)/2 = M$. Thus $A_{\mathrm{Paley}}^{(s^2)}$ fails full spark and the real complement property at $N = 2M - 1$, and the full $(s^2+1)$-vector bordered Paley conference ETF has spark at most $2s - 2 \le M$ (and for all $s \ge 5$, three distinct $\NQR$ lines yield two linearly independent null vectors supported on $3s - 3 \le M + 1$ vertices, violating the complement property even at $N = 2M$).
 \end{enumerate}
 \end{theorem}
 
@@ -564,7 +569,7 @@ since the quadratic Gauss sum equals $g(\chi) = +\sqrt{q}$ for $q \equiv 1 \pmod
 For explicit certifications:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
   \item At $q = 5$ ($\QR_5 = \{1,4\}$), the $10$ three-subsets split into $5$ inducing $P_3$ (characteristic polynomial $x^3 - 3x + 2 = (x-1)^2(x+2)$, $\lambda_{\min} = -2$) and $5$ inducing $\overline{P_3}$ (characteristic polynomial $x^3 - 3x - 2 = (x+1)^2(x-2)$, $\lambda_{\min} = -1$). Both factorizations and the bracket $\sqrt{1 - 2/\sqrt{5}} \in (0.324919, 0.324920)$ are verified in Lean~4 (\texttt{paley5\_charpoly\_factorization}, \texttt{paley5\_omega\_bounds}).
-  \item At $q = 13$ ($\QR_{13} = \{1,3,4,9,10,12\}$) and $q = 17$ ($\QR_{17} = \{1,2,4,8,9,13,15,16\}$), the affine automorphism group $\AGL_1(\F_q) = \{x \mapsto a x + b : a \in \QR_q, b \in \F_q\}$ acts by permutations preserving $C_q$, partitioning the $\binom{13}{7} = 1{,}716$ subsets into $28$ orbits and the $\binom{17}{9} = 24{,}310$ subsets into $190$ orbits. For every orbit representative $S$, fraction-free Bareiss determinants verify Sylvester's criterion that $r_{\mathrm{hi}} I_M + C_q[S] \succ 0$ (with $r_{\mathrm{hi}} = 3595011/10^6$ for $q=13$ and $r_{\mathrm{hi}} = 4122354/10^6$ for $q=17$), while failing at $r_{\mathrm{lo}} = r_{\mathrm{hi}} - 10^{-6}$ on $S_{13}^*$ and $S_{17}^*$. Clearing denominators certifies the rational intervals in Lean~4 (\texttt{paley13\_omega\_beats\_harmonic\_8x}, \texttt{paley17\_omega\_beats\_harmonic\_17x}).
+  \item At $q = 13$ ($\QR_{13} = \{1,3,4,9,10,12\}$) and $q = 17$ ($\QR_{17} = \{1,2,4,8,9,13,15,16\}$), the index-2 affine automorphism subgroup $\AGL_1^+(\F_q) = \{x \mapsto a x + b : a \in \QR_q, b \in \F_q\}$ acts by permutations preserving $C_q$, partitioning the $\binom{13}{7} = 1{,}716$ subsets into $28$ orbits and the $\binom{17}{9} = 24{,}310$ subsets into $190$ orbits. For every orbit representative $S$, fraction-free Bareiss determinants verify Sylvester's criterion that $r_{\mathrm{hi}} I_M + C_q[S] \succ 0$ (with $r_{\mathrm{hi}} = 3595011/10^6$ for $q=13$ and $r_{\mathrm{hi}} = 4122354/10^6$ for $q=17$), while failing at $r_{\mathrm{lo}} = r_{\mathrm{hi}} - 10^{-6}$ on $S_{13}^*$ and $S_{17}^*$. Clearing denominators certifies the rational intervals in Lean~4 (\texttt{paley13\_omega\_beats\_harmonic\_8x}, \texttt{paley17\_omega\_beats\_harmonic\_17x}).
 \end{itemize}
 
 \textbf{Part (c).} Let $q = s^2$ where $s = p^r \ge 3$ is an odd prime power. Since $s^2 - 1 = (s - 1)(s + 1)$ and $s + 1$ is even, every nonzero element $t \in \F_s^*$ satisfies $t^{(s^2-1)/2} = (t^{s-1})^{(s+1)/2} = 1$, so $\F_s^* \subset \QR_{s^2}$! Moreover, $\F_{s^2}$ has $(s^2-1)/(s-1) = s + 1$ one-dimensional $\F_s$-lines through $0$: $(s+1)/2$ lines lie in $\QR_{s^2} \cup \{0\}$ and $(s+1)/2 \ge 2$ lines lie in $\NQR_{s^2} \cup \{0\}$.
@@ -598,42 +603,42 @@ Evaluating $(C_{s^2} v)(x) = S_\alpha(x) - S_\beta(x)$ in all four cases yields:
   x \in L_\beta^*:&\quad \bigl(1 - (-1)\bigr) - (-(s-2)) = +s = -s\,v(x),\\
   x \notin L_\alpha \cup L_\beta:&\quad (1 - \chi(x)) - (1 - \chi(x)) = 0 = -s\,v(x),
 \end{align*}
-(verified identically in Lean~4 as \texttt{nqr\_line\_eigenvector\_cancellation}). Hence $C_{s^2} v = -s\, v$, so $G_{s^2} v = (I_{s^2} + s^{-1} C_{s^2}) v = 0$. Choosing any $M$-subset $S \supset \supp(v)$ gives $G_{s^2}[S]\, v_S = 0$ with $v_S \neq 0$, proving $\sigma_M(A_S) = 0$ and $\omega(A_{\mathrm{Paley}}^{(s^2)}) = 0$.
+(verified identically in Lean~4 as \texttt{nqr\_line\_eigenvector\_cancellation}). Hence $C_{s^2} v = -s\, v$, so $G_{s^2} v = (I_{s^2} + s^{-1} C_{s^2}) v = 0$. Choosing any $M$-subset $S \supset \supp(v)$ gives $G_{s^2}[S]\, v_S = 0$ with $v_S \neq 0$, proving $\sigma_M(A_S) = 0$ and $\omega(A_{\mathrm{Paley}}^{(s^2)}) = 0$ (and spark at most $2s - 2 \le M$ for both $A_{\mathrm{Paley}}^{(s^2)}$ and the bordered $(s^2+1)$-vector Paley ETF, since padding $v$ with $0$ at the bordering coordinate satisfies $\widetilde{C}_{s^2+1}\tilde{v} = -s\tilde{v}$ because $\mathbf{1}^\top v = 0$). Finally, when $s \ge 5$, there are $(s+1)/2 \ge 3$ distinct $\NQR$ lines $L_\alpha, L_\beta, L_\gamma$, yielding two linearly independent null vectors $\mathbf{1}_{L_\alpha^*} - \mathbf{1}_{L_\beta^*}$ and $\mathbf{1}_{L_\beta^*} - \mathbf{1}_{L_\gamma^*}$ supported on $U := L_\alpha^* \cup L_\beta^* \cup L_\gamma^*$ of size $3s - 3 \le (s^2 + 3)/2 = M + 1$ (since $(s-3)^2 \ge 0$); any $(M+1)$-subset $S \supset U$ then has rank at most $(M+1) - 2 = M - 1$ while its complement $S^c$ has size $M - 1 < M$, violating the complement property even at $N = 2M$.
 \end{proof}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Comparison of critical-threshold stability $\omega(A)$ at $N = 2M - 1$ across frame families.} Prime Paley--Seidel frames ($q = 5, 13, 17$) and square prime-power collapses ($q = 9, 25, 49$) are zero-float certified via Theorem~\ref{thm:paley}; Harmonic values (exact non-asymptotic sandwich in Proposition~\ref{prop:harm-sandwich}) and empirical unit-row Gaussian medians are floating-point illustrations shown for scale.}
+\caption{\textbf{Comparison of critical-threshold stability $\omega(A)$ at $N = 2M - 1$ across frame families.} Prime Paley--Seidel frames ($q = 5, 13, 17$) and square prime-power collapses ($q = 9, 25, 49$) are zero-float certified via Theorem~\ref{thm:paley}; Harmonic values (bounded non-asymptotically by Proposition~\ref{prop:harm-sandwich}) and empirical unit-row Gaussian medians ($M \le 6$, 100 trials for $M \le 5$, 25 trials for $M = 6$) are floating-point illustrations shown alongside the exact asymptotic benchmark $4^{-M}$.}
 \label{tab:comparison}
 \renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.5pt}
 \footnotesize
-\begin{tabular}{@{}rrllll@{}}
+\begin{tabular}{@{}rrlllll@{}}
 \toprule
-$M$ & $N$ & Paley--Seidel $\omega(A_{\mathrm{Paley}}^{(N)})$ & Harmonic $\omega(A_{\mathrm{harm}}^{(M,N)})$ & Gaussian med.\ (explor.) & Paley/Harm. \\
+$M$ & $N$ & Paley--Seidel $\omega(A_{\mathrm{Paley}}^{(N)})$ & Harmonic $\omega(A_{\mathrm{harm}}^{(M,N)})$ & Gauss.\ med.\ & $4^{-M}$ & Paley/Harm. \\
 \midrule
-$2$ & $3$  & --- & $0.707107 = 1/\sqrt{2}$ (opt.) & $0.2025$ & --- \\
-$3$ & $5$  & $(0.324919, 0.324920)$ (cert.) & $0.356822$ & $0.0328$ & $0.91\times$ \\
-$4$ & $7$  & --- & $0.148053$ & $0.00738$ & --- \\
-$5$ & $9$  & $0$ ($q = 3^2$, cert.) & $0.055276$ & $0.00174$ & $0$ (collapse) \\
-$6$ & $11$ & --- & $0.019601$ & $0.000277$ & --- \\
-$7$ & $13$ & $(0.05406, 0.05408)$ (cert.) & $0.006759$ & $\sim 6\times 10^{-5}$ ($4^{-7}$) & $\mathbf{8.00\times}$ \\
-$8$ & $15$ & --- & $0.002290$ & $\sim 1.5\times 10^{-5}$ ($4^{-8}$) & --- \\
-$9$ & $17$ & $(0.01350, 0.01352)$ (cert.) & $0.0007665$ & $\sim 3.8\times 10^{-6}$ ($4^{-9}$) & $\mathbf{17.6\times}$ \\
-$13$ & $25$ & $0$ ($q = 5^2$, cert.) & $\sim 1.2\times 10^{-5}$ & $\sim 1.5\times 10^{-8}$ ($4^{-13}$) & $0$ (collapse) \\
-$25$ & $49$ & $0$ ($q = 7^2$, cert.) & $\sim 10^{-12}$ & $\sim 10^{-15}$ ($4^{-25}$) & $0$ (collapse) \\
+$2$ & $3$  & --- & $0.707107 = 1/\sqrt{2}$ (opt.) & $0.2025$ & $6.25\times 10^{-2}$ & --- \\
+$3$ & $5$  & $(0.324919, 0.324920)$ (cert.) & $0.356822$ & $0.0328$ & $1.56\times 10^{-2}$ & $0.91\times$ \\
+$4$ & $7$  & --- & $0.148053$ & $0.00738$ & $3.91\times 10^{-3}$ & --- \\
+$5$ & $9$  & $0$ ($q = 3^2$, cert.) & $0.055276$ & $0.00174$ & $9.77\times 10^{-4}$ & $0$ (collapse) \\
+$6$ & $11$ & --- & $0.019601$ & $0.000277$ & $2.44\times 10^{-4}$ & --- \\
+$7$ & $13$ & $(0.05406, 0.05408)$ (cert.) & $0.006759$ & --- & $6.10\times 10^{-5}$ & $\mathbf{8.00\times}$ \\
+$8$ & $15$ & --- & $0.002290$ & --- & $1.53\times 10^{-5}$ & --- \\
+$9$ & $17$ & $(0.01350, 0.01352)$ (cert.) & $0.0007665$ & --- & $3.81\times 10^{-6}$ & $\mathbf{17.6\times}$ \\
+$13$ & $25$ & $0$ ($q = 5^2$, cert.) & $\sim 1.2\times 10^{-5}$ & --- & $1.49\times 10^{-8}$ & $0$ (collapse) \\
+$25$ & $49$ & $0$ ($q = 7^2$, cert.) & $\sim 10^{-12}$ & --- & $8.88\times 10^{-16}$ & $0$ (collapse) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Explicit Finite-Field Models Certified at $q = 9, 25, 49$]
-In our zero-float Python verification suite, $\F_{s^2}$ is constructed explicitly as $\F_s[x]/(x^2 - d)$ with $(s, d) \in \{(3, 2), (5, 2), (7, 3)\}$ (each $d \in \NQR_s$). For every element $\gamma \in \F_{s^2} \setminus \F_s$,~\eqref{eq:affine-line-sum} is verified exhaustively, and explicit $(-\sqrt{q})$-eigenvectors of $C_q$ supported on $4 \le 5$, $8 \le 13$, and $12 \le 25$ coordinates are certified in exact integer arithmetic.
+\begin{remark}[Explicit Finite-Field Models and Open Odd Prime-Power Regime]\label{rem:odd-powers}
+In our zero-float Python verification suite, $\F_{s^2}$ is constructed explicitly as $\F_s[x]/(x^2 - d)$ with $(s, d) \in \{(3, 2), (5, 2), (7, 3)\}$ (each $d \in \NQR_s$). For every element $\gamma \in \F_{s^2} \setminus \F_s$,~\eqref{eq:affine-line-sum} is verified exhaustively, and explicit $(-\sqrt{q})$-eigenvectors of $C_q$ supported on $4 \le 5$, $8 \le 13$, and $12 \le 25$ coordinates are certified in exact integer arithmetic. Note that Theorem~\ref{thm:paley} separates prime orders $q \equiv 1 \pmod 4$ from square prime powers $q = p^{2r}$, leaving non-square odd prime powers $q = p^{2r+1} \equiv 1 \pmod 4$ with $r \ge 1$ (the smallest being $q = 5^3 = 125$, $M = 63$) as an open intermediate regime where neither Chebotarev's theorem on prime-order DFT minors nor the $\F_s$-subfield-line construction applies directly.
 \end{remark}
 
-\section{Deterministic Bounds, Pl\"ucker--Ptolemy Golden-Ratio Theorem, and Max-Volume Reduction}
+\section{Baseline Deterministic Bounds, Pl\"ucker--Ptolemy Golden-Ratio Theorem, and Max-Volume Reformulation}
 \label{sec:deterministic}
 
-Turning to the full Balan--Wang Conjecture~20 (universal upper bounds valid for \emph{every} real matrix $A \in \R^{(2M-1)\times M}$), we establish four structural results connecting angular pigeonhole bounds, Grassmannian cluster algebra relations on $\Gr_\R(3,5)$, and max-volume submatrix conditioning.
+Turning to the Balan--Wang Conjecture~20 (universal upper bounds valid for \emph{every} real matrix $A \in \R^{(2M-1)\times M}$), we record three elementary baseline structural results---the sharp $M=2$ optimum, an $O(1/M)$ 2D-projection bound (not yet exponential), and a Cauchy--Binet max-volume reformulation---together with a sharp algebraic-geometric obstruction at $M = 3$ arising from Grassmannian cluster-algebra relations on $\Gr_\R(3,5)$.
 
 \begin{theorem}[Deterministic Bounds, Pl\"ucker--Ptolemy Obstruction, and Max-Volume Reduction]\label{thm:deterministic}
 Let $M \ge 2$ and let $A \in \R^{(2M-1)\times M}$ have rows $a_1,\dots,a_{2M-1}$ satisfying $\max_k \|a_k\|_2 \le 1$.
@@ -740,7 +745,7 @@ Minimizing over all unit vectors $v_Q \in \R^Q$ and all equal-sized $(P, Q)$ yie
 \section{Formal Verification and Zero-Float Computational Audit}
 \label{sec:verification}
 
-All code, formal proofs, test suites, and certificates are archived publicly under the MIT license at \url{https://github.com/lluiseriksson/phase-retrieval-stability-exponents} (release \texttt{v1.0.0}, continuous integration green on both Lean~4.36.0 and Python~3.12). Table~\ref{tab:verification} maps each auxiliary theorem in \texttt{lean/PhaseRetrievalStabilityCore.lean} and each zero-float Python verification module to the corresponding result in this manuscript.
+All code, formal proofs, test suites, and certificates are archived publicly under the MIT license at \url{https://github.com/lluiseriksson/phase-retrieval-stability-exponents} (release \texttt{v1.0.1}, continuous integration green on both Lean~4.36.0 and Python~3.12). Table~\ref{tab:verification} maps each auxiliary theorem in \texttt{lean/PhaseRetrievalStabilityCore.lean} and each zero-float Python verification module to the corresponding result in this manuscript.
 
 \begin{table}[t]
 \centering
@@ -755,7 +760,7 @@ Manuscript Result & Lean 4.36.0 Auxiliary Theorems (21 total) & Zero-Float Pytho
 \midrule
 Theorem~\ref{thm:gaussian}\newline (Open Problem~21) & \texttt{min\_lt\_not\_mem}, \texttt{choose\_le\_two\_pow}, \texttt{choose\_2m\_le\_4pow}, \texttt{two\_mul\_choose\_2m1\_eq}, \texttt{wallis\_ratio\_algebraic}, \texttt{entropic\_bases\_vs\_harmonic} & Exact rational Gaussian bases $\beta_{\mathrm{Gaussian}}(\alpha)$ at $\alpha = 2, 3, 4$ ($1/4$, $4/27$, $27/256$) \\[4pt]
 Theorem~\ref{thm:harmonic}\newline (Catalan--Clausen) & \texttt{harmonic\_sandwich\_prefactor}, \texttt{monotone\_prod\_step}, \texttt{catalan\_beats\_gaussian\_exact} & Rational Taylor/Euler brackets for $G$, $4G/\pi$, and $e^{-4G/\pi} \in (0.31153, 0.31154)$ \\[4pt]
-Theorem~\ref{thm:paley}\newline (Paley Dichotomy) & \texttt{square\_prime\_power\_support\_le\_M}, \texttt{nqr\_line\_eigenvector\_cancellation}, \texttt{paley5\_charpoly\_factorization}, \texttt{paley5\_omega\_bounds}, \texttt{paley13\_omega\_beats\_harmonic\_8x}, \texttt{paley17\_omega\_beats\_harmonic\_17x}, \texttt{paley13\_quartic\_root\_bracket} & Exhaustive $\AGL_1(\F_q)$ Bareiss--Sylvester for $q=5, 13, 17$ ($10$, $1{,}716$, $24{,}310$ subsets) + exact $\F_{s^2}$ eigenvectors and character sums at $q = 9, 25, 49$ \\[4pt]
+Theorem~\ref{thm:paley}\newline (Paley Separation) & \texttt{square\_prime\_power\_support\_le\_M}, \texttt{nqr\_line\_eigenvector\_cancellation}, \texttt{paley5\_charpoly\_factorization}, \texttt{paley5\_omega\_bounds}, \texttt{paley13\_omega\_beats\_harmonic\_8x}, \texttt{paley17\_omega\_beats\_harmonic\_17x}, \texttt{paley13\_quartic\_root\_bracket} & Exhaustive $\AGL_1^+(\F_q)$ Bareiss--Sylvester for $q=5, 13, 17$ ($10$, $1{,}716$, $24{,}310$ subsets) + exact $\F_{s^2}$ eigenvectors and character sums at $q = 9, 25, 49$ \\[4pt]
 Theorem~\ref{thm:deterministic}\newline (Pl\"ucker--Ptolemy) & \texttt{mercedes\_benz\_angle\_pigeonhole}, \texttt{sq\_over\_one\_add\_mono}, \texttt{pow5\_le\_reflect}, \texttt{cyclic\_five\_product\_sq}, \texttt{plucker\_ptolemy\_golden\_ratio} & Exact rational Golden-Ratio bracket $\phi^{-1} \in (618033/10^6,\, 309017/500000)$ \\
 \bottomrule
 \end{tabular}
@@ -767,7 +772,7 @@ Theorem~\ref{thm:deterministic}\newline (Pl\"ucker--Ptolemy) & \texttt{mercedes\
 Our results reveal three sharp open problems connecting equiangular geometry, Grassmannian cluster algebras, and complex phase retrieval:
 
 \begin{openproblem}[Asymptotic Stability Exponent of Prime Paley--Seidel Frames]\label{op:paley-asymp}
-By Theorem~\ref{thm:paley}(b), prime Paley--Seidel frames beat real harmonic tight frames by $8.0\times$ at $M = 7$ ($q = 13$) and $17.6\times$ at $M = 9$ ($q = 17$), whereas square prime powers $q = s^2$ collapse to $\omega = 0$. Does the prime subsequence satisfy an exponential decay limit
+By Theorem~\ref{thm:paley}(b), prime Paley--Seidel frames outperform real harmonic tight frames by $\approx 8.00\times$ at $M = 7$ ($q = 13$) and $>17.6\times$ at $M = 9$ ($q = 17$), whereas square prime powers $q = s^2$ collapse to $\omega = 0$ (and odd prime powers $q = p^{2r+1}$, $r \ge 1$, remain open). Does the prime subsequence satisfy an exponential decay limit
 \[
   \beta_{\mathrm{Paley}} \;:=\; \liminf_{\substack{q \to \infty \\ q \equiv 1 \pmod 4 \text{ prime}}} \omega\!\bigl(A_{\mathrm{Paley}}^{(q)}\bigr)^{2/(q+1)} \;<\; 1,
 \]
@@ -782,8 +787,8 @@ Define the universal Grassmannian Pl\"ucker conditioning ratio
 We have $\rho(2) = 1$ (Mercedes--Benz) and, by Theorem~\ref{thm:deterministic}(c), $\rho(3) = \phi^{-1} = 0.618034\dots$. Does there exist a universal constant $c_0 \in (0, 1)$ such that $\rho(M) \le c_0^M$ for all $M \ge 2$? Note that since $\max_{|S|=M}|\det(A_S)| \le 1$ for every unit-row $A \in \R^{(2M-1)\times M}$ (Hadamard's inequality), and $\sigma_M(A_S) \le |\det(A_S)|^{1/M}$, proving $\rho(M) \le c_0^{M^2}$ (or combining Pl\"ucker relations with the max-volume reduction~\eqref{eq:maxvol-reduction} to bound $\min_{|P|=|Q|} \sigma_{\min}(C_{P,Q}) \le c^M$) would yield an algebraic-geometric proof of Balan--Wang Conjecture~20! Even determining the exact value of $\rho(4)$ on $\Gr_\R(4, 7)$ is open.
 \end{openproblem}
 
-\begin{openproblem}[Complex Vinzant $4M - 5$ Phase-Retrieval Stability Exponent]\label{op:vinzant}
-In complex phase retrieval ($\C^M / S^1$), Vinzant~\cite{Vinzant2015} proved that $N = 4M - 4$ measurements suffice for injectivity for all $M$ (and $N = 11 = 4(4) - 5$ suffices at $M = 4$, highlighted as Conjecture~19 in \emph{Randomstrasse~101}~\cite{BandeiraRandomstrasse2025}). What is the exact asymptotic stability exponent for i.i.d.\ complex Gaussian frames and complex harmonic/Zauner-type ETFs at $N = \lfloor \alpha M \rfloor$ ($\alpha \ge 4$), and does an analog of the Min-Index Independence Second-Moment Method determine the exact complex Gaussian stability constant?
+\begin{openproblem}[Complex $4M - 4$ and Vinzant $4M - 5$ Phase-Retrieval Stability Exponents]\label{op:vinzant}
+In complex phase retrieval ($\C^M / S^1$), Conca, Edidin, Hering, and Vinzant~\cite{ConcaEdidinHeringVinzant2015} proved that $N = 4M - 4$ generic measurements suffice for injectivity for every $M \ge 2$, while Vinzant~\cite{Vinzant2015} constructed an explicit injective $11$-vector ($4M - 5$) frame in $\C^4$ (motivating Conjecture~19 in \emph{Randomstrasse101}~\cite{BandeiraRandomstrasse2025}). What is the exact asymptotic stability exponent for i.i.d.\ complex Gaussian frames and complex harmonic/Zauner-type ETFs at $N = \lfloor \alpha M \rfloor$ ($\alpha \ge 4$), and does an analog of the Min-Index Independence Second-Moment Method determine the exact complex Gaussian stability constant?
 \end{openproblem}
 
 \section*{Acknowledgments and Transparency Disclosure}

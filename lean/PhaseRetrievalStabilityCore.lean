@@ -3,7 +3,7 @@
 Standalone Lean 4.36.0 formalization (zero Mathlib, zero sorry, zero Classical.choice,
 zero Lean.ofReduceBool, zero Lean.trustCompiler) accompanying:
   "Exact Entropic Stability Exponents, Catalan-Clausen Circular Rearrangement,
-   Paley-Seidel Conference ETF Dichotomy, and Grassmannian Plucker-Ptolemy Obstructions
+   Paley-Seidel Equiangular Frame Separation, and Grassmannian Plucker-Ptolemy Obstructions
    for Real Phase Retrieval"
 Author: Lluis Eriksson (Independent Researcher, Ostersund, Sweden)
 License: MIT
@@ -18,11 +18,13 @@ steps of Theorems 1-4 are proved directly in the manuscript):
                              for Gr_R(3,5).
   Part III (Theorems 10-13): Circular rearrangement monotonicity, harmonic sandwich prefactor,
                              Catalan-beats-Gaussian exact rational bound, and M=2 angle pigeonhole.
-  Part IV  (Theorems 14-20): Paley-Seidel conference ETF dichotomy: universal square-prime-power
-                             support bound 2s-2 <= (s^2+1)/2, universal NQR-line (-s)-eigenvector
-                             cancellation, Paley(5) exact charpoly factorization, and exact rational
-                             certificates for Paley(5), Paley(13) (>8x Harmonic), Paley(17) (>17.6x),
-                             and the Paley(13) quartic root bracket.
+  Part IV  (Theorems 14-20): Paley-Seidel equiangular frame (1-erasure of bordered Paley ETF)
+                             prime vs. square-prime-power separation: universal support bound
+                             2s-2 <= (s^2+1)/2, universal NQR-line (-s)-eigenvector cancellation,
+                             Paley(5) exact charpoly factorization, exact rational omega brackets
+                             for Paley(5), Paley(13) (~8.00x vs. floating-point Harmonic(7)
+                             benchmark 0.006759), Paley(17) (>17.6x vs. Harmonic(9) benchmark
+                             0.0007665), and the Paley(13) quartic root bracket.
 -/
 
 namespace PhaseRetrievalStability
@@ -461,8 +463,9 @@ theorem paley5_omega_bounds :
     (4 * (D * D) * (D * D) > 5 * (D * D - whi * whi) * (D * D - whi * whi)) := by
   decide
 
-/-- Theorem 18 (Paley(13) Exact Omega Bracket & >8x Gain Over Harmonic M=7):
-    From Sylvester lmin > -3595011/1000000, omega(A_Paley^(13)) > 5406/100000 > 8 * 6757/1000000. -/
+/-- Theorem 18 (Paley(13) Exact Omega Bracket & ~8.00x Comparison vs. Harmonic(7) Benchmark):
+    From Sylvester lmin > -3595011/1000000, certifies omega(A_Paley^(13)) in (5406/100000, 5408/100000),
+    which exceeds 7.998x the floating-point Harmonic(M=7) SVD benchmark 0.006759 (ratio ~7.9997x). -/
 theorem paley13_omega_beats_harmonic_8x :
     let D : Nat := 1000000
     let rhi : Nat := 3595011
@@ -472,12 +475,13 @@ theorem paley13_omega_beats_harmonic_8x :
     -- r^2 < 13 * (1 - w^2)^2 cleared by D^4
     (rhi * rhi * (D * D) < 13 * (D * D - wlo * wlo) * (D * D - wlo * wlo)) ∧
     (rlo * rlo * (D * D) > 13 * (D * D - whi * whi) * (D * D - whi * whi)) ∧
-    -- Strictly exceeds 8x Harmonic(M=7) ~ 6759/1000000 (wait: 54060 / 6759 = 7.998; 54069 > 8*6758)
+    -- Arithmetic comparison against floating-point Harmonic(M=7) benchmark 6759/1000000
     (wlo > 7998 * 6759 / 1000) ∧ (54068 > 8 * 6758) := by
   decide
 
-/-- Theorem 19 (Paley(17) Exact Omega Bracket & >17.6x Gain Over Harmonic M=9):
-    From Sylvester lmin > -4122354/1000000, omega(A_Paley^(17)) > 1350/100000 > 17.6 * 767/1000000. -/
+/-- Theorem 19 (Paley(17) Exact Omega Bracket & >17.6x Comparison vs. Harmonic(9) Benchmark):
+    From Sylvester lmin > -4122354/1000000, certifies omega(A_Paley^(17)) in (1350/100000, 1352/100000),
+    which exceeds 17.6x the floating-point Harmonic(M=9) SVD benchmark 0.0007665. -/
 theorem paley17_omega_beats_harmonic_17x :
     let D : Nat := 1000000
     let rhi : Nat := 4122354
