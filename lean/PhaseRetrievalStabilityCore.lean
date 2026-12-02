@@ -398,7 +398,7 @@ theorem mercedes_benz_angle_pigeonhole (a b c T : Nat) (hsum : a + b + c = T) :
     3 * a ≤ T ∨ 3 * b ≤ T ∨ 3 * c ≤ T := by
   omega
 
-/-! ### Part IV: Paley-Seidel Conference ETF Prime vs. Square-Prime-Power Dichotomy -/
+/-! ### Part IV: Paley-Seidel Equiangular Frame Prime vs. Square-Prime-Power Separation -/
 
 /-- Theorem 14 (Universal Square-Prime-Power Support Bound):
     For EVERY odd prime power s >= 3 (q = s^2), the NQR-line eigenvector support size

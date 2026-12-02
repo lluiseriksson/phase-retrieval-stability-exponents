@@ -1,6 +1,6 @@
 """AST-pure zero-float exact verification suite for:
   Exact Entropic Stability Exponents, Catalan-Clausen Circular Rearrangement,
-  Paley-Seidel Conference ETF Dichotomy, and Grassmannian Plucker-Ptolemy Obstructions
+  Paley-Seidel Equiangular Frame Separation, and Grassmannian Plucker-Ptolemy Obstructions
   for Real Phase Retrieval (Balan-Wang Conjecture 20 & Bandeira Open Problem 21).
 
 Zero floating-point arithmetic (no float(), no float literals, no math/numpy/scipy imports).
@@ -309,7 +309,7 @@ def verify_catalan_entropic_and_ptolemy_bounds() -> dict:
     #    Ramanujan/Euler identity: G = (1/2) * sum_{k=0}^inf (k!)^2 * 4^k / ((2k+1)! * ...)?
     #    Even simpler and 100% elementary (zero external formula needed!):
     #    Pair adjacent terms of the alternating series G = sum_{k=0}^inf (-1)^k / (2k+1)^2:
-    #    For N = 2000 (even): S_{2N-1} < G < S_{2N} with error < 1/(4N+1)^2 < 1/64000000!
+    #    Using N = 1000 paired blocks (2*N = 2000 terms): S_{2N-1} < G < S_{2N} with error < 1/(4N+1)^2 = 1/4001^2 < 7e-8!
     N = 1000
     s_lo = Fraction(0)
     for k in range(2 * N):
