@@ -8,7 +8,8 @@ zero Lean.ofReduceBool, zero Lean.trustCompiler) accompanying:
 Author: Lluis Eriksson (Independent Researcher, Ostersund, Sweden)
 License: MIT
 
-Core formalized results (20 standalone theorems):
+Core formalized results (21 standalone auxiliary theorems; analytic and measure-theoretic
+steps of Theorems 1-4 are proved directly in the manuscript):
   Part I   (Theorems 1-5):   Min-index independence lemma, universal central binomial bound
                              C(2m,m) <= 4^m & symmetry 2*C(2m+1,m+1) = C(2m+2,m+1),
                              Wallis integral ratio bound, and exact entropic base comparisons.
@@ -57,16 +58,18 @@ theorem choose_le_two_pow : ∀ (n k : Nat), choose n k ≤ 2 ^ n
       omega
 
 /-- Theorem 2b: Universal central binomial bound C(2m, m) <= 4^m for all m : Nat. -/
+private theorem two_pow_2m_eq_four_pow : ∀ m : Nat, 2 ^ (2 * m) = 4 ^ m
+  | 0 => rfl
+  | k + 1 => by
+      have ih := two_pow_2m_eq_four_pow k
+      have h2 : 2 * (k + 1) = 2 * k + 2 := by omega
+      rw [h2, Nat.pow_succ, Nat.pow_succ, ih, Nat.pow_succ]
+      omega
+
 theorem choose_2m_le_4pow (m : Nat) : choose (2 * m) m ≤ 4 ^ m := by
   have h := choose_le_two_pow (2 * m) m
-  have h4 : 2 ^ (2 * m) = 4 ^ m := by
-    induction m with
-    | zero => rfl
-    | succ k ih =>
-      have : 2 * (k + 1) = 2 * k + 2 := by omega
-      rw [this, Nat.pow_succ, Nat.pow_succ, ih, Nat.pow_succ]
-      omega
-  omega
+  rw [two_pow_2m_eq_four_pow m] at h
+  exact h
 
 private theorem choose_eq_zero_of_lt : ∀ {n k : Nat}, n < k → choose n k = 0
   | 0, 0, h => by omega
@@ -91,7 +94,7 @@ private theorem choose_symm : ∀ (n k : Nat), k ≤ n → choose n k = choose n
   | n + 1, 0, _ => by
       simp only [Nat.sub_zero, choose, choose_self]
   | n + 1, k + 1, h => by
-      by_cases heq : k + 1 = n + 1
+      by_cases heq : k = n
       · subst heq
         simp only [Nat.sub_self, choose, choose_self]
       · have hlt : k + 1 ≤ n := by omega
@@ -146,6 +149,7 @@ class OrderedDomain (R : Type) where
   zero_mul   : ∀ a : R, mul zero a = zero
   left_distrib : ∀ a b c : R, mul a (add b c) = add (mul a b) (mul a c)
   zero_le_one : le zero one
+  one_ne_zero : one ≠ zero
   le_refl    : ∀ a : R, le a a
   le_trans   : ∀ {a b c : R}, le a b → le b c → le a c
   le_total   : ∀ a b : R, le a b ∨ le b a
@@ -195,35 +199,23 @@ theorem sq_over_one_add_mono {x X : R} (hx : 𝟘 ≼ x) (hxX : x ≼ X) :
   exact OrderedDomain.add_le_add h1 h2
 
 /-- Theorem 7 (Fifth-Power Order Reflection):
-    In any linearly ordered domain, 0 <= A, 0 <= B, and A^5 <= B^5 imply A <= B. -/
-theorem pow5_le_reflect {A B : R} (hA : 𝟘 ≼ A) (hB : 𝟘 ≼ B)
+    In any linearly ordered domain, A > 0, 0 <= B, and A^5 <= B^5 imply A <= B (zero Classical.choice). -/
+theorem pow5_le_reflect {A B : R} (hApos : 𝟘 ≼ A ∧ A ≠ 𝟘) (hB : 𝟘 ≼ B)
     (h5 : (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ A) ≼ (((B ⊠ B) ⊠ (B ⊠ B)) ⊠ B)) : A ≼ B := by
   rcases OrderedDomain.le_total A B with hAB | hBA
   · exact hAB
-  · -- B <= A implies B^5 <= A^5, so A^5 = B^5; if B != A, wait: prove directly via equality or cancellation!
-    have hB2 : 𝟘 ≼ B ⊠ B := nonneg_mul hB hB
+  · have hB2 : 𝟘 ≼ B ⊠ B := nonneg_mul hB hB
     have hBA2 : B ⊠ B ≼ A ⊠ A := sq_le_sq hB hBA
     have hB4 : 𝟘 ≼ (B ⊠ B) ⊠ (B ⊠ B) := nonneg_mul hB2 hB2
     have hBA4 : (B ⊠ B) ⊠ (B ⊠ B) ≼ (A ⊠ A) ⊠ (A ⊠ A) := sq_le_sq hB2 hBA2
-    have h5rev : (((B ⊠ B) ⊠ (B ⊠ B)) ⊠ B) ≼ (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ A) :=
-      OrderedDomain.mul_le_mul_nonneg hB4 hBA4 hB hBA
-    have hA4 : 𝟘 ≼ (A ⊠ A) ⊠ (A ⊠ A) := nonneg_mul (nonneg_mul hA hA) (nonneg_mul hA hA)
-    -- If A = 0 then B <= 0 and 0 <= B so B = 0 = A; if A != 0 then A^4 > 0!
-    by_cases hAz : A = 𝟘
-    · subst hAz
-      have hBz : B = 𝟘 := OrderedDomain.le_antisymm hBA hB
-      subst hBz
-      exact OrderedDomain.le_refl 𝟘
-    · have hApos : 𝟘 ≼ A ∧ A ≠ 𝟘 := ⟨hA, hAz⟩
-      have hA2pos := OrderedDomain.mul_pos hApos hApos
-      have hA4pos := OrderedDomain.mul_pos hA2pos hA2pos
-      -- B^4 * B <= A^4 * B <= A^4 * A <= B^4 * B -> A^4 * A <= A^4 * B!
-      have hmid : (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ A) ≼ (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ B) := by
-        have h1 : (((B ⊠ B) ⊠ (B ⊠ B)) ⊠ B) ≼ (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ B) :=
-          OrderedDomain.mul_le_mul_nonneg hB4 hBA4 hB (OrderedDomain.le_refl B)
-        exact OrderedDomain.le_trans h5 h1
-      rw [OrderedDomain.mul_comm _ A, OrderedDomain.mul_comm _ B] at hmid
-      exact OrderedDomain.mul_le_cancel_right hA4pos hmid
+    have hA2pos := OrderedDomain.mul_pos hApos hApos
+    have hA4pos := OrderedDomain.mul_pos hA2pos hA2pos
+    have hmid : (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ A) ≼ (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ B) := by
+      have h1 : (((B ⊠ B) ⊠ (B ⊠ B)) ⊠ B) ≼ (((A ⊠ A) ⊠ (A ⊠ A)) ⊠ B) :=
+        OrderedDomain.mul_le_mul_nonneg hB4 hBA4 hB (OrderedDomain.le_refl B)
+      exact OrderedDomain.le_trans h5 h1
+    rw [OrderedDomain.mul_comm _ A, OrderedDomain.mul_comm _ B] at hmid
+    exact OrderedDomain.mul_le_cancel_right hA4pos hmid
 
 private theorem prod5_le {a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 : R}
     (ha0 : 𝟘 ≼ a0) (h0 : a0 ≼ b0)
@@ -343,8 +335,8 @@ theorem plucker_ptolemy_golden_ratio {x0 x1 x2 x3 x4 X : R}
         ← OrderedDomain.mul_assoc ((x0 ⊠ x0) ⊠ (x1 ⊠ x1)) ((x2 ⊠ x2) ⊠ (x3 ⊠ x3)) (x4 ⊠ x4)]
   rw [hP_eq] at hprod_m
   -- Step 3: Chain hprod_m with hprod_pt * (X^2)^5
-  set P := ((((x0 ⊠ x0) ⊠ (x1 ⊠ x1)) ⊠ ((x2 ⊠ x2) ⊠ (x3 ⊠ x3))) ⊠ (x4 ⊠ x4))
-  set X10 := (((X ⊠ X) ⊠ (X ⊠ X)) ⊠ ((X ⊠ X) ⊠ (X ⊠ X))) ⊠ (X ⊠ X)
+  let P := ((((x0 ⊠ x0) ⊠ (x1 ⊠ x1)) ⊠ ((x2 ⊠ x2) ⊠ (x3 ⊠ x3))) ⊠ (x4 ⊠ x4))
+  let X10 := ((((X ⊠ X) ⊠ (X ⊠ X)) ⊠ ((X ⊠ X) ⊠ (X ⊠ X))) ⊠ (X ⊠ X))
   have hX10_nonneg : 𝟘 ≼ X10 :=
     nonneg_mul (nonneg_mul (nonneg_mul hX2 hX2) (nonneg_mul hX2 hX2)) hX2
   have hQ_nonneg : 𝟘 ≼ ((((𝟙 ⊞ x3) ⊠ (𝟙 ⊞ x4)) ⊠ ((𝟙 ⊞ x0) ⊠ (𝟙 ⊞ x1))) ⊠ (𝟙 ⊞ x2)) :=
@@ -363,7 +355,15 @@ theorem plucker_ptolemy_golden_ratio {x0 x1 x2 x3 x4 X : R}
     exact OrderedDomain.mul_pos (OrderedDomain.mul_pos (OrderedDomain.mul_pos s0 s1) (OrderedDomain.mul_pos s2 s3)) s4
   rw [OrderedDomain.mul_comm P _, OrderedDomain.mul_comm P X10] at hchain
   have hpow5 := OrderedDomain.mul_le_cancel_right hPpos hchain
-  exact pow5_le_reflect h1X hX2 hpow5
+  have h1X_ne : 𝟙 ⊞ X ≠ 𝟘 := by
+    intro heq
+    have h1le : 𝟙 ≼ 𝟙 ⊞ X := by
+      have h := OrderedDomain.add_le_add (OrderedDomain.le_refl 𝟙) hX
+      rw [OrderedDomain.add_zero] at h
+      exact h
+    rw [heq] at h1le
+    exact OrderedDomain.one_ne_zero (OrderedDomain.le_antisymm h1le h1)
+  exact pow5_le_reflect ⟨h1X, h1X_ne⟩ hX2 hpow5
 
 end OrderedDomainProofs
 
@@ -421,13 +421,13 @@ theorem square_prime_power_support_le_M (s : Nat) (hs : 3 ≤ s) :
 
 /-- Theorem 15 (Universal NQR-Line Eigenvector Cancellation Identity):
     For ALL s : Int and c : Int, the four coordinate cases of (C_{s^2} v)(x) = -s * v(x)
-    for v = 1_{L_a*} - 1_{L_b*} hold identically. -/
+    for v = 1_{L_a*} - 1_{L_b*} hold identically (constructive, zero Classical.choice). -/
 theorem nqr_line_eigenvector_cancellation (s c : Int) :
     (-(s - 2) - (1 - (-1)) = -s) ∧
     ((1 - (-1)) - (-(s - 2)) = s) ∧
     ((1 - c) - (1 - c) = 0) ∧
-    (-(s - 1) - (-(s - 1)) = 0) := by
-  omega
+    (-(s - 1) - (-(s - 1)) = 0) :=
+  ⟨by omega, by omega, Int.sub_self (1 - c), Int.sub_self (-(s - 1))⟩
 
 /-- Theorem 16 (Paley(5) Exact Seidel Characteristic Polynomial Factorizations):
     For all x : Int, x^3 - 3x + 2 = (x - 1)^2 * (x + 2) and x^3 - 3x - 2 = (x + 1)^2 * (x - 2). -/
