@@ -96,7 +96,8 @@ private theorem choose_symm : ∀ (n k : Nat), k ≤ n → choose n k = choose n
   | n + 1, k + 1, h => by
       by_cases heq : k = n
       · subst heq
-        simp only [Nat.sub_self, choose, choose_self]
+        rw [Nat.sub_self, choose_self]
+        rfl
       · have hlt : k + 1 ≤ n := by omega
         have hsub : n + 1 - (k + 1) = (n - (k + 1)) + 1 := by omega
         rw [hsub]
@@ -281,7 +282,7 @@ theorem plucker_ptolemy_golden_ratio {x0 x1 x2 x3 x4 X : R}
     (hpt0 : 𝟙 ⊞ x3 ≼ x0 ⊠ x1) (hpt1 : 𝟙 ⊞ x4 ≼ x1 ⊠ x2)
     (hpt2 : 𝟙 ⊞ x0 ≼ x2 ⊠ x3) (hpt3 : 𝟙 ⊞ x1 ≼ x3 ⊠ x4) (hpt4 : 𝟙 ⊞ x2 ≼ x4 ⊠ x0) :
     𝟙 ⊞ X ≼ X ⊠ X := by
-  have h1 := OrderedDomain.zero_le_one
+  have h1 : 𝟘 ≼ 𝟙 := OrderedDomain.zero_le_one
   have hX : 𝟘 ≼ X := OrderedDomain.le_trans hp0.1 hm0
   have h1X : 𝟘 ≼ 𝟙 ⊞ X := nonneg_add h1 hX
   have hX2 : 𝟘 ≼ X ⊠ X := nonneg_mul hX hX
@@ -358,11 +359,11 @@ theorem plucker_ptolemy_golden_ratio {x0 x1 x2 x3 x4 X : R}
   have h1X_ne : 𝟙 ⊞ X ≠ 𝟘 := by
     intro heq
     have h1le : 𝟙 ≼ 𝟙 ⊞ X := by
-      have h := OrderedDomain.add_le_add (OrderedDomain.le_refl 𝟙) hX
+      have h := OrderedDomain.add_le_add (OrderedDomain.le_refl (𝟙 : R)) hX
       rw [OrderedDomain.add_zero] at h
       exact h
     rw [heq] at h1le
-    exact OrderedDomain.one_ne_zero (OrderedDomain.le_antisymm h1le h1)
+    exact (OrderedDomain.one_ne_zero (R := R)) (OrderedDomain.le_antisymm h1le h1)
   exact pow5_le_reflect ⟨h1X, h1X_ne⟩ hX2 hpow5
 
 end OrderedDomainProofs
