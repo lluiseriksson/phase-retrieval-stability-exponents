@@ -282,7 +282,7 @@ theorem plucker_ptolemy_golden_ratio {x0 x1 x2 x3 x4 X : R}
     (hpt0 : 𝟙 ⊞ x3 ≼ x0 ⊠ x1) (hpt1 : 𝟙 ⊞ x4 ≼ x1 ⊠ x2)
     (hpt2 : 𝟙 ⊞ x0 ≼ x2 ⊠ x3) (hpt3 : 𝟙 ⊞ x1 ≼ x3 ⊠ x4) (hpt4 : 𝟙 ⊞ x2 ≼ x4 ⊠ x0) :
     𝟙 ⊞ X ≼ X ⊠ X := by
-  have h1 : 𝟘 ≼ 𝟙 := OrderedDomain.zero_le_one
+  have h1 : (𝟘 : R) ≼ (𝟙 : R) := OrderedDomain.zero_le_one (R := R)
   have hX : 𝟘 ≼ X := OrderedDomain.le_trans hp0.1 hm0
   have h1X : 𝟘 ≼ 𝟙 ⊞ X := nonneg_add h1 hX
   have hX2 : 𝟘 ≼ X ⊠ X := nonneg_mul hX hX
